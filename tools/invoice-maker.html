@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free invoice &amp; quotation maker (PDF) | Vallabhaa Labs</title>
+<meta name="description" content="Make a free invoice, quotation or estimate with your logo, GST/VAT and terms, and download it as a PDF. Any currency, no sign-up.">
+<link rel="canonical" href="https://vallabhaalabs.in/tools/invoice-maker.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Free invoice &amp; quotation maker (PDF) | Vallabhaa Labs">
+<meta property="og:description" content="Make a free invoice, quotation or estimate with your logo, GST/VAT and terms, and download it as a PDF. Any currency, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vallabhaalabs.in/tools/invoice-maker.html">
+<meta name="theme-color" content="#123c3a">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#123c3a"/><defs><linearGradient id="vg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d98c14"/><stop offset="1" stop-color="#ffd36b"/></linearGradient></defs><path d="M256 410 C200 400 92 340 70 236 C140 238 214 300 256 410Z" fill="#b8741a"/><path d="M256 410 C312 400 420 340 442 236 C372 238 298 300 256 410Z" fill="#b8741a"/><path d="M256 410 C186 382 122 300 120 168 C182 198 240 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C326 382 390 300 392 168 C330 198 272 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C210 340 212 214 256 146 C300 214 302 340 256 410Z" fill="#fffaf0" stroke="#d7192b" stroke-width="9" stroke-linejoin="round"/><circle cx="256" cy="98" r="22" fill="#fffaf0"/></svg><span>Vallabhaa Labs</span></a>
+<nav aria-label="Main"><a href="../index.html">Home</a><a href="../apps.html">Apps</a><a href="../tools/index.html" aria-current="page">Tools</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+<main id="main">
+
+<section class="wrap pagehead noprint"><p class="eyebrow">Free tool</p><h1>Invoice and quotation maker</h1>
+<p class="lead">Make a clean invoice, quotation or estimate with your logo, tax and terms, then save it as a PDF. No sign-up.</p><p class="note">Runs fully in your browser. Your entries are saved only on this device.</p></section>
+<section class="wrap tool wide">
+<div class="panel noprint" id="form">
+<div class="row3">
+<label class="field"><span>Document</span><select id="kind"><option>Invoice</option><option>Quotation</option><option>Estimate</option><option>Proforma invoice</option></select></label>
+<label class="field"><span>Number</span><input id="num" value="INV-001"></label>
+<label class="field"><span>Currency</span><select id="cur"></select></label>
+</div>
+<div class="row2e">
+<label class="field"><span>Date</span><input id="date" type="date"></label>
+<label class="field"><span id="duel">Due date</span><input id="due" type="date"></label>
+</div>
+<label class="field"><span>From (your business name, address, phone, tax ID)</span><textarea id="from" rows="4" placeholder="Your Business&#10;Street, City&#10;+00 0000 0000&#10;Tax ID: ..."></textarea></label>
+<label class="field"><span>Logo (optional)</span><input id="logo" type="file" accept="image/*"> <button type="button" class="link" id="nologo">Remove logo</button></label>
+<label class="field"><span>Bill to (client name and address)</span><textarea id="to" rows="3"></textarea></label>
+<p class="fieldhead">Items</p>
+<div id="items"></div>
+<button type="button" class="btn small2" id="add">+ Add item</button>
+<div class="row3">
+<label class="field"><span>Tax name</span><select id="taxname"><option>GST</option><option>VAT</option><option>Sales tax</option><option>SST</option><option>Tax</option></select></label>
+<label class="field"><span>Tax %</span><input id="tax" type="number" min="0" max="100" step="0.01" value="0"></label>
+<label class="field"><span>Discount %</span><input id="disc" type="number" min="0" max="100" step="0.01" value="0"></label>
+</div>
+<label class="field"><span>Payment details (bank, UPI, PayPal…)</span><textarea id="pay" rows="2"></textarea></label>
+<label class="field"><span>Notes and terms</span><textarea id="notes" rows="2" placeholder="Thank you for your business."></textarea></label>
+<p><button type="button" class="btn" id="print">Download PDF</button> <button type="button" class="btn ghostdark" id="reset">Start a new one</button></p>
+<p class="small">"Download PDF" opens your browser's print window. Choose "Save as PDF" as the printer.</p>
+</div>
+<div class="sheetwrap"><div class="sheet" id="sheet"></div></div>
+</section>
+<section class="wrap noprint"><aside class="cta noprint"><div><b>Quote & Invoice Maker for Android</b><p>Save clients and items, turn quotes into invoices in one tap and share PDFs on WhatsApp.</p></div><span class="btn soon">Android app coming soon</span></aside></section>
+<script>
+{
+
+const CURS=[['INR','₹ Indian rupee'],['USD','$ US dollar'],['EUR','€ Euro'],['GBP','£ British pound'],['AED','AED UAE dirham'],['SAR','SAR Saudi riyal'],['CAD','$ Canadian dollar'],['AUD','$ Australian dollar'],['SGD','$ Singapore dollar'],['MYR','RM Malaysian ringgit'],['IDR','Rp Indonesian rupiah'],['PHP','₱ Philippine peso'],['PKR','Rs Pakistani rupee'],['BDT','৳ Bangladeshi taka'],['LKR','Rs Sri Lankan rupee'],['NPR','Rs Nepalese rupee'],['NGN','₦ Nigerian naira'],['KES','KSh Kenyan shilling'],['ZAR','R South African rand'],['EGP','E£ Egyptian pound'],['BRL','R$ Brazilian real'],['MXN','$ Mexican peso'],['NZD','$ NZ dollar'],['QAR','QAR Qatari riyal'],['KWD','KWD Kuwaiti dinar'],['OMR','OMR Omani rial']];
+const REG={IN:'INR',US:'USD',GB:'GBP',AE:'AED',SA:'SAR',CA:'CAD',AU:'AUD',SG:'SGD',MY:'MYR',ID:'IDR',PH:'PHP',PK:'PKR',BD:'BDT',LK:'LKR',NP:'NPR',NG:'NGN',KE:'KES',ZA:'ZAR',EG:'EGP',BR:'BRL',MX:'MXN',NZ:'NZD',QA:'QAR',KW:'KWD',OM:'OMR',DE:'EUR',FR:'EUR',ES:'EUR',IT:'EUR',NL:'EUR',IE:'EUR',PT:'EUR',BE:'EUR',AT:'EUR',FI:'EUR',GR:'EUR'};
+const LOC=navigator.language||'en-IN';
+function guessCur(){const m=(LOC.split('-')[1]||'').toUpperCase();try{const r=new Intl.Locale(LOC).maximize().region;if(REG[r])return REG[r]}catch(e){}return REG[m]||'INR'}
+function fillCur(sel,val){sel.innerHTML=CURS.map(([c,n])=>`<option value="${c}">${c} · ${n.replace(/^\S+ /,'')}</option>`).join('');sel.value=val||guessCur()}
+function money(n,cur,dec){const d=dec===undefined?(Math.abs(n)>=1e5?0:2):dec;try{return new Intl.NumberFormat(cur==='INR'?'en-IN':LOC,{style:'currency',currency:cur,maximumFractionDigits:d,minimumFractionDigits:d}).format(n)}catch(e){return cur+' '+n.toFixed(d)}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+
+const $=id=>document.getElementById(id);const K='vl-invoice';
+const today=()=>new Date().toISOString().slice(0,10);
+let S=store(K)||{kind:'Invoice',num:'INV-001',date:today(),due:'',from:'',to:'',logo:'',items:[{d:'',q:1,r:0}],taxname:({INR:'GST',AUD:'GST',NZD:'GST',SGD:'GST',CAD:'GST',MYR:'SST',USD:'Sales tax'})[guessCur()]||'VAT',tax:0,disc:0,pay:'',notes:'Thank you for your business.',cur:guessCur()};
+fillCur($('cur'),S.cur);
+const F=['kind','num','date','due','from','to','taxname','tax','disc','pay','notes'];
+F.forEach(k=>{$(k).value=S[k]??''});
+function rows(){$('items').innerHTML=S.items.map((it,i)=>`<div class="item"><input aria-label="Item description" placeholder="Description" data-i="${i}" data-k="d" value="${esc(it.d)}"><input aria-label="Quantity" type="number" min="0" step="any" data-i="${i}" data-k="q" value="${it.q}"><input aria-label="Price" type="number" min="0" step="any" data-i="${i}" data-k="r" value="${it.r}"><button type="button" class="x" data-del="${i}" aria-label="Remove item">×</button></div>`).join('')}
+rows();
+$('items').addEventListener('input',e=>{const t=e.target;if(t.dataset.k){S.items[+t.dataset.i][t.dataset.k]=t.dataset.k==='d'?t.value:+t.value;render()}});
+$('items').addEventListener('click',e=>{const d=e.target.dataset.del;if(d!==undefined){S.items.splice(+d,1);if(!S.items.length)S.items.push({d:'',q:1,r:0});rows();render()}});
+$('add').onclick=()=>{S.items.push({d:'',q:1,r:0});rows();render();$('items').lastChild.firstChild.focus()};
+F.concat('cur').forEach(k=>$(k).addEventListener('input',()=>{S[k]=$(k).type==='number'?+$(k).value:$(k).value;render()}));
+$('logo').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');const s=Math.min(1,320/Math.max(i.width,i.height));c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);S.logo=c.toDataURL('image/png');render()};i.src=r.result};r.readAsDataURL(f)};
+$('nologo').onclick=()=>{S.logo='';$('logo').value='';render()};
+$('print').onclick=()=>{document.title=(S.kind+' '+S.num).trim();window.print()};
+$('reset').onclick=()=>{if(!confirm('Start a new document? Your business details and logo are kept.'))return;const m=(S.num.match(/(\d+)(?!.*\d)/)||[]);if(m[1])S.num=S.num.replace(/(\d+)(?!.*\d)/,String(+m[1]+1).padStart(m[1].length,'0'));Object.assign(S,{to:'',items:[{d:'',q:1,r:0}],date:today(),due:''});F.forEach(k=>{$(k).value=S[k]??''});rows();render()};
+const nl=s=>esc(s).replace(/\n/g,'<br>');
+function fd(d){if(!d)return'';try{return new Date(d+'T00:00').toLocaleDateString(LOC,{day:'numeric',month:'short',year:'numeric'})}catch(e){return d}}
+function render(){
+ $('duel').textContent=/Quot|Estim/.test(S.kind)?'Valid until':'Due date';
+ const c=S.cur,m=x=>money(x,c,2);
+ const sub=S.items.reduce((a,it)=>a+(+it.q||0)*(+it.r||0),0),dv=sub*(+S.disc||0)/100,tv=(sub-dv)*(+S.tax||0)/100,tot=sub-dv+tv;
+ const lines=S.items.filter(it=>it.d||it.r).map((it,i)=>`<tr><td>${i+1}</td><td>${esc(it.d)}</td><td class="n">${+it.q||0}</td><td class="n">${m(+it.r||0)}</td><td class="n">${m((+it.q||0)*(+it.r||0))}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Add items on the left</td></tr>';
+ $('sheet').innerHTML=`<div class="shead"><div>${S.logo?`<img src="${S.logo}" alt="" class="slogo">`:''}<div class="from">${nl(S.from)||'<span class="muted">Your business details</span>'}</div></div><div class="sright"><h2>${esc(S.kind)}</h2><p><b>No.</b> ${esc(S.num)}<br><b>Date</b> ${fd(S.date)}${S.due?`<br><b>${$('duel').textContent}</b> ${fd(S.due)}`:''}</p></div></div>
+ <div class="billto"><p class="lbl">Bill to</p><p>${nl(S.to)||'<span class="muted">Client</span>'}</p></div>
+ <table class="lines"><thead><tr><th>#</th><th>Description</th><th class="n">Qty</th><th class="n">Price</th><th class="n">Amount</th></tr></thead><tbody>${lines}</tbody></table>
+ <table class="tots"><tr><td>Subtotal</td><td class="n">${m(sub)}</td></tr>${dv?`<tr><td>Discount ${S.disc}%</td><td class="n">−${m(dv)}</td></tr>`:''}${tv?`<tr><td>${esc(S.taxname)} ${S.tax}%</td><td class="n">${m(tv)}</td></tr>`:''}<tr class="grand"><td>Total</td><td class="n">${m(tot)}</td></tr></table>
+ ${S.pay?`<div class="sblock"><p class="lbl">Payment details</p><p>${nl(S.pay)}</p></div>`:''}${S.notes?`<div class="sblock"><p class="lbl">Notes</p><p>${nl(S.notes)}</p></div>`:''}
+ <p class="madewith">Made free at vallabhaalabs.in</p>`;
+ store(K,S)}
+render();
+}
+</script><section class="wrap noprint more"><h2>More free tools</h2><p><a href="photo-resizer.html">Photo and signature resizer</a> · <a href="resume-maker.html">Resume maker</a> · <a href="emi-calculator.html">Loan and EMI calculator</a> · <a href="salary-calculator.html">Salary and overtime calculator</a> · <a href="delivery-bill-calculator.html">Milk and delivery bill calculator</a> · <a href="attendance-calculator.html">Attendance percentage calculator</a> · <a href="maths-worksheets.html">Printable maths worksheets</a> · <a href="fee-receipt-maker.html">Tuition fee receipt maker</a> · <a href="tailor-measurement-sheet.html">Tailor measurement sheet</a> · <a href="bp-sugar-log.html">Printable BP and sugar log</a></p></section>
+</main>
+<footer class="foot"><div class="wrap cols">
+<div><p class="fbrand">Vallabhaa Labs</p><p>ABCD</p></div>
+<div><p><a href="mailto:contact@vallabhaalabs.in">contact@vallabhaalabs.in</a><br><a href="tel:{{PHONE_TEL}}">{{PHONE}}</a></p></div>
+<div><p><a href="../apps.html">Apps</a><br><a href="../privacy.html">Privacy policy</a><br><a href="../terms.html">Terms of use</a></p></div>
+</div><div class="wrap"><p class="copy">&copy; 2026 Vallabhaa Labs. Made in India.</p></div></footer>
+</body>
+</html>

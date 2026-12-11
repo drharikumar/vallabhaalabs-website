@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milk &amp; daily delivery bill calculator | Vallabhaa Labs</title>
+<meta name="description" content="Free milk bill calculator for daily deliveries: milk, newspaper, water cans. Quantity per day, rate and days skipped.">
+<link rel="canonical" href="https://vallabhaalabs.in/tools/delivery-bill-calculator.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Milk &amp; daily delivery bill calculator | Vallabhaa Labs">
+<meta property="og:description" content="Free milk bill calculator for daily deliveries: milk, newspaper, water cans. Quantity per day, rate and days skipped.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vallabhaalabs.in/tools/delivery-bill-calculator.html">
+<meta name="theme-color" content="#123c3a">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#123c3a"/><defs><linearGradient id="vg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d98c14"/><stop offset="1" stop-color="#ffd36b"/></linearGradient></defs><path d="M256 410 C200 400 92 340 70 236 C140 238 214 300 256 410Z" fill="#b8741a"/><path d="M256 410 C312 400 420 340 442 236 C372 238 298 300 256 410Z" fill="#b8741a"/><path d="M256 410 C186 382 122 300 120 168 C182 198 240 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C326 382 390 300 392 168 C330 198 272 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C210 340 212 214 256 146 C300 214 302 340 256 410Z" fill="#fffaf0" stroke="#d7192b" stroke-width="9" stroke-linejoin="round"/><circle cx="256" cy="98" r="22" fill="#fffaf0"/></svg><span>Vallabhaa Labs</span></a>
+<nav aria-label="Main"><a href="../index.html">Home</a><a href="../apps.html">Apps</a><a href="../tools/index.html" aria-current="page">Tools</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+<main id="main">
+
+<section class="wrap pagehead noprint"><p class="eyebrow">Free tool</p><h1>Milk and delivery bill calculator</h1>
+<p class="lead">Check the monthly bill for milk, newspaper, water cans or any daily delivery: quantity per day, rate, and days skipped.</p><p class="note">Runs fully in your browser. Your entries are saved only on this device.</p></section>
+<section class="wrap tool wide">
+<div class="panel noprint">
+<div class="row2e"><label class="field"><span>Currency</span><select id="cur"></select></label><label class="field"><span>Month</span><input id="mon" type="month"></label></div>
+<p class="fieldhead">Deliveries</p>
+<div class="dhead"><span>Item</span><span>Qty / day</span><span>Rate</span><span>Days delivered</span><span></span></div>
+<div id="rows"></div>
+<button type="button" class="btn small2" id="add">+ Add item</button>
+<label class="field"><span>Extra deliveries or other charges</span><input id="extra" type="number" min="0" value="0"></label>
+<label class="field"><span>Already paid</span><input id="paid" type="number" min="0" value="0"></label>
+<p><button type="button" class="btn" id="print">Print or save bill</button></p>
+</div>
+<div class="sheetwrap"><div class="sheet small" id="sheet"></div></div>
+</section>
+<section class="wrap noprint"><aside class="cta noprint"><div><b>Doorstep Diary for Android</b><p>Tap once a day to mark deliveries and get the month's bill automatically.</p></div><span class="btn soon">Android app coming soon</span></aside></section>
+<script>
+{
+
+const CURS=[['INR','₹ Indian rupee'],['USD','$ US dollar'],['EUR','€ Euro'],['GBP','£ British pound'],['AED','AED UAE dirham'],['SAR','SAR Saudi riyal'],['CAD','$ Canadian dollar'],['AUD','$ Australian dollar'],['SGD','$ Singapore dollar'],['MYR','RM Malaysian ringgit'],['IDR','Rp Indonesian rupiah'],['PHP','₱ Philippine peso'],['PKR','Rs Pakistani rupee'],['BDT','৳ Bangladeshi taka'],['LKR','Rs Sri Lankan rupee'],['NPR','Rs Nepalese rupee'],['NGN','₦ Nigerian naira'],['KES','KSh Kenyan shilling'],['ZAR','R South African rand'],['EGP','E£ Egyptian pound'],['BRL','R$ Brazilian real'],['MXN','$ Mexican peso'],['NZD','$ NZ dollar'],['QAR','QAR Qatari riyal'],['KWD','KWD Kuwaiti dinar'],['OMR','OMR Omani rial']];
+const REG={IN:'INR',US:'USD',GB:'GBP',AE:'AED',SA:'SAR',CA:'CAD',AU:'AUD',SG:'SGD',MY:'MYR',ID:'IDR',PH:'PHP',PK:'PKR',BD:'BDT',LK:'LKR',NP:'NPR',NG:'NGN',KE:'KES',ZA:'ZAR',EG:'EGP',BR:'BRL',MX:'MXN',NZ:'NZD',QA:'QAR',KW:'KWD',OM:'OMR',DE:'EUR',FR:'EUR',ES:'EUR',IT:'EUR',NL:'EUR',IE:'EUR',PT:'EUR',BE:'EUR',AT:'EUR',FI:'EUR',GR:'EUR'};
+const LOC=navigator.language||'en-IN';
+function guessCur(){const m=(LOC.split('-')[1]||'').toUpperCase();try{const r=new Intl.Locale(LOC).maximize().region;if(REG[r])return REG[r]}catch(e){}return REG[m]||'INR'}
+function fillCur(sel,val){sel.innerHTML=CURS.map(([c,n])=>`<option value="${c}">${c} · ${n.replace(/^\S+ /,'')}</option>`).join('');sel.value=val||guessCur()}
+function money(n,cur,dec){const d=dec===undefined?(Math.abs(n)>=1e5?0:2):dec;try{return new Intl.NumberFormat(cur==='INR'?'en-IN':LOC,{style:'currency',currency:cur,maximumFractionDigits:d,minimumFractionDigits:d}).format(n)}catch(e){return cur+' '+n.toFixed(d)}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+
+const $=id=>document.getElementById(id);const K='vl-delivery';
+const now=new Date(),days=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+let S=store(K)||{cur:guessCur(),mon:now.toISOString().slice(0,7),extra:0,paid:0,rows:[{n:'Milk (litre)',q:1,r:0,d:days},{n:'Newspaper',q:1,r:0,d:days}]};
+fillCur($('cur'),S.cur);['mon','extra','paid'].forEach(k=>$(k).value=S[k]);
+function rows(){$('rows').innerHTML=S.rows.map((r,i)=>`<div class="drow"><input aria-label="Item" data-i="${i}" data-k="n" value="${esc(r.n)}"><input aria-label="Quantity per day" type="number" step="any" min="0" data-i="${i}" data-k="q" value="${r.q}"><input aria-label="Rate" type="number" step="any" min="0" data-i="${i}" data-k="r" value="${r.r}"><input aria-label="Days delivered" type="number" min="0" max="31" data-i="${i}" data-k="d" value="${r.d}"><button type="button" class="x" data-del="${i}" aria-label="Remove">×</button></div>`).join('')}
+rows();
+$('rows').addEventListener('input',e=>{const t=e.target;if(t.dataset.k){S.rows[+t.dataset.i][t.dataset.k]=t.dataset.k==='n'?t.value:+t.value;render()}});
+$('rows').addEventListener('click',e=>{const d=e.target.dataset.del;if(d!==undefined){S.rows.splice(+d,1);rows();render()}});
+$('add').onclick=()=>{S.rows.push({n:'',q:1,r:0,d:days});rows();render()};
+['cur','mon','extra','paid'].forEach(k=>$(k).addEventListener('input',()=>{S[k]=$(k).type==='number'?+$(k).value:$(k).value;render()}));
+$('print').onclick=()=>window.print();
+function render(){const c=S.cur,m=x=>money(x,c,2);let tot=0;
+ const lines=S.rows.map(r=>{const a=(+r.q||0)*(+r.r||0)*(+r.d||0);tot+=a;return `<tr><td>${esc(r.n)}</td><td class="n">${r.q} × ${r.d} days</td><td class="n">${m(+r.r||0)}</td><td class="n">${m(a)}</td></tr>`}).join('');
+ tot+=+S.extra||0;let ml='';try{ml=new Date(S.mon+'-01T00:00').toLocaleDateString(LOC,{month:'long',year:'numeric'})}catch(e){}
+ $('sheet').innerHTML=`<h2>Delivery bill${ml?' · '+ml:''}</h2><table class="lines"><thead><tr><th>Item</th><th class="n">Quantity</th><th class="n">Rate</th><th class="n">Amount</th></tr></thead><tbody>${lines}</tbody></table><table class="tots">${S.extra?`<tr><td>Extra / other</td><td class="n">${m(+S.extra)}</td></tr>`:''}<tr><td>Total</td><td class="n">${m(tot)}</td></tr>${S.paid?`<tr><td>Paid</td><td class="n">−${m(+S.paid)}</td></tr>`:''}<tr class="grand"><td>Balance due</td><td class="n">${m(tot-(+S.paid||0))}</td></tr></table><p class="madewith">Made free at vallabhaalabs.in</p>`;
+ store(K,S)}
+render();
+}
+</script><section class="wrap noprint more"><h2>More free tools</h2><p><a href="photo-resizer.html">Photo and signature resizer</a> · <a href="invoice-maker.html">Invoice and quotation maker</a> · <a href="resume-maker.html">Resume maker</a> · <a href="emi-calculator.html">Loan and EMI calculator</a> · <a href="salary-calculator.html">Salary and overtime calculator</a> · <a href="attendance-calculator.html">Attendance percentage calculator</a> · <a href="maths-worksheets.html">Printable maths worksheets</a> · <a href="fee-receipt-maker.html">Tuition fee receipt maker</a> · <a href="tailor-measurement-sheet.html">Tailor measurement sheet</a> · <a href="bp-sugar-log.html">Printable BP and sugar log</a></p></section>
+</main>
+<footer class="foot"><div class="wrap cols">
+<div><p class="fbrand">Vallabhaa Labs</p><p>ABCD</p></div>
+<div><p><a href="mailto:contact@vallabhaalabs.in">contact@vallabhaalabs.in</a><br><a href="tel:{{PHONE_TEL}}">{{PHONE}}</a></p></div>
+<div><p><a href="../apps.html">Apps</a><br><a href="../privacy.html">Privacy policy</a><br><a href="../terms.html">Terms of use</a></p></div>
+</div><div class="wrap"><p class="copy">&copy; 2026 Vallabhaa Labs. Made in India.</p></div></footer>
+</body>
+</html>

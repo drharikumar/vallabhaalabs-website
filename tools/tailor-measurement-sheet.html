@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tailor measurement sheet (printable) | Vallabhaa Labs</title>
+<meta name="description" content="Free tailor measurement sheet for shirts, trousers, kurtas, blouses, dresses and suits. Fill in online or print blank.">
+<link rel="canonical" href="https://vallabhaalabs.in/tools/tailor-measurement-sheet.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Tailor measurement sheet (printable) | Vallabhaa Labs">
+<meta property="og:description" content="Free tailor measurement sheet for shirts, trousers, kurtas, blouses, dresses and suits. Fill in online or print blank.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vallabhaalabs.in/tools/tailor-measurement-sheet.html">
+<meta name="theme-color" content="#123c3a">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#123c3a"/><defs><linearGradient id="vg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d98c14"/><stop offset="1" stop-color="#ffd36b"/></linearGradient></defs><path d="M256 410 C200 400 92 340 70 236 C140 238 214 300 256 410Z" fill="#b8741a"/><path d="M256 410 C312 400 420 340 442 236 C372 238 298 300 256 410Z" fill="#b8741a"/><path d="M256 410 C186 382 122 300 120 168 C182 198 240 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C326 382 390 300 392 168 C330 198 272 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C210 340 212 214 256 146 C300 214 302 340 256 410Z" fill="#fffaf0" stroke="#d7192b" stroke-width="9" stroke-linejoin="round"/><circle cx="256" cy="98" r="22" fill="#fffaf0"/></svg><span>Vallabhaa Labs</span></a>
+<nav aria-label="Main"><a href="../index.html">Home</a><a href="../apps.html">Apps</a><a href="../tools/index.html" aria-current="page">Tools</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+<main id="main">
+
+<section class="wrap pagehead noprint"><p class="eyebrow">Free tool</p><h1>Tailor measurement sheet</h1>
+<p class="lead">Fill in or print a measurement card for shirts, trousers, kurtas, blouses, dresses and suits, with order and delivery dates.</p><p class="note">Runs fully in your browser. Nothing is uploaded to any server.</p></section>
+<section class="wrap tool wide">
+<div class="panel noprint">
+<label class="field"><span>Garment</span><select id="g"></select></label>
+<label class="field"><span>Unit</span><select id="u"><option>inch</option><option>cm</option></select></label>
+<div class="row2e"><label class="field"><span>Customer name</span><input id="cn"></label><label class="field"><span>Phone</span><input id="ph"></label></div>
+<div class="row2e"><label class="field"><span>Order date</span><input id="od" type="date"></label><label class="field"><span>Delivery date</span><input id="dd" type="date"></label></div>
+<p class="fieldhead">Measurements (leave blank to fill in by hand)</p>
+<div id="ms" class="mgrid"></div>
+<label class="field"><span>Notes (fabric, style, extras)</span><textarea id="nt" rows="2"></textarea></label>
+<p><button type="button" class="btn" id="print">Print or save PDF</button> <button type="button" class="btn ghostdark" id="clr">Clear</button></p>
+</div>
+<div class="sheetwrap"><div class="sheet small" id="sheet"></div></div>
+</section>
+<section class="wrap noprint"><aside class="cta noprint"><div><b>Tailor Book for Android</b><p>Keep every customer's measurements and orders on your phone with delivery reminders.</p></div><span class="btn soon">Android app coming soon</span></aside></section>
+<script>
+{
+const $=id=>document.getElementById(id);
+const G={'Shirt':['Length','Chest','Waist','Hip','Shoulder','Sleeve length','Sleeve round','Collar','Cuff'],'Trousers / pants':['Length','Waist','Hip','Thigh','Knee','Bottom','Crotch / rise','Inseam'],'Kurta':['Length','Chest','Waist','Hip','Shoulder','Sleeve length','Sleeve round','Neck','Slit'],'Blouse':['Length','Bust','Under bust','Waist','Shoulder','Sleeve length','Sleeve round','Armhole','Front neck depth','Back neck depth'],'Dress / gown':['Full length','Bust','Waist','Hip','Shoulder','Sleeve length','Armhole','Neck'],'Suit / blazer':['Length','Chest','Waist','Hip','Shoulder','Sleeve length','Back width','Neck'],'Salwar / churidar':['Length','Waist','Hip','Thigh','Knee','Calf','Ankle / bottom']};
+$('g').innerHTML=Object.keys(G).map(k=>`<option>${k}</option>`).join('');
+let V={};
+function fields(){$('ms').innerHTML=G[$('g').value].map(f=>`<label class="field"><span>${f}</span><input type="number" step="0.25" min="0" data-m="${f}" value="${V[f]??''}"></label>`).join('')}
+$('ms').addEventListener('input',e=>{if(e.target.dataset.m){V[e.target.dataset.m]=e.target.value;render()}});
+$('g').onchange=()=>{fields();render()};['u','cn','ph','od','dd','nt'].forEach(i=>$(i).addEventListener('input',render));
+$('print').onclick=()=>window.print();$('clr').onclick=()=>{V={};['cn','ph','od','dd','nt'].forEach(i=>$(i).value='');fields();render()};
+const E=s=>{const d=document.createElement('div');d.textContent=s;return d.innerHTML};
+function render(){const u=$('u').value;
+ $('sheet').innerHTML=`<h2>Measurement card · ${E($('g').value)}</h2><table class="kv"><tr><td>Customer</td><td>${E($('cn').value)}</td></tr><tr><td>Phone</td><td>${E($('ph').value)}</td></tr><tr><td>Order date</td><td>${E($('od').value)}</td></tr><tr><td>Delivery date</td><td>${E($('dd').value)}</td></tr></table>
+ <table class="kv meas">${G[$('g').value].map(f=>`<tr><td>${f}</td><td>${V[f]?E(V[f])+' '+u:'<span class="fill"></span>'}</td></tr>`).join('')}</table>${$('nt').value?`<p><b>Notes:</b> ${E($('nt').value)}</p>`:''}<p class="madewith">Free at vallabhaalabs.in</p>`}
+fields();render();
+}
+</script><section class="wrap noprint more"><h2>More free tools</h2><p><a href="photo-resizer.html">Photo and signature resizer</a> · <a href="invoice-maker.html">Invoice and quotation maker</a> · <a href="resume-maker.html">Resume maker</a> · <a href="emi-calculator.html">Loan and EMI calculator</a> · <a href="salary-calculator.html">Salary and overtime calculator</a> · <a href="delivery-bill-calculator.html">Milk and delivery bill calculator</a> · <a href="attendance-calculator.html">Attendance percentage calculator</a> · <a href="maths-worksheets.html">Printable maths worksheets</a> · <a href="fee-receipt-maker.html">Tuition fee receipt maker</a> · <a href="bp-sugar-log.html">Printable BP and sugar log</a></p></section>
+</main>
+<footer class="foot"><div class="wrap cols">
+<div><p class="fbrand">Vallabhaa Labs</p><p>ABCD</p></div>
+<div><p><a href="mailto:contact@vallabhaalabs.in">contact@vallabhaalabs.in</a><br><a href="tel:{{PHONE_TEL}}">{{PHONE}}</a></p></div>
+<div><p><a href="../apps.html">Apps</a><br><a href="../privacy.html">Privacy policy</a><br><a href="../terms.html">Terms of use</a></p></div>
+</div><div class="wrap"><p class="copy">&copy; 2026 Vallabhaa Labs. Made in India.</p></div></footer>
+</body>
+</html>

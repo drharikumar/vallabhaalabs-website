@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan &amp; EMI calculator with schedule | Vallabhaa Labs</title>
+<meta name="description" content="Free loan and EMI calculator for home, car and personal loans in any currency, with a year-by-year repayment schedule.">
+<link rel="canonical" href="https://vallabhaalabs.in/tools/emi-calculator.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Loan &amp; EMI calculator with schedule | Vallabhaa Labs">
+<meta property="og:description" content="Free loan and EMI calculator for home, car and personal loans in any currency, with a year-by-year repayment schedule.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vallabhaalabs.in/tools/emi-calculator.html">
+<meta name="theme-color" content="#123c3a">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#123c3a"/><defs><linearGradient id="vg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d98c14"/><stop offset="1" stop-color="#ffd36b"/></linearGradient></defs><path d="M256 410 C200 400 92 340 70 236 C140 238 214 300 256 410Z" fill="#b8741a"/><path d="M256 410 C312 400 420 340 442 236 C372 238 298 300 256 410Z" fill="#b8741a"/><path d="M256 410 C186 382 122 300 120 168 C182 198 240 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C326 382 390 300 392 168 C330 198 272 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C210 340 212 214 256 146 C300 214 302 340 256 410Z" fill="#fffaf0" stroke="#d7192b" stroke-width="9" stroke-linejoin="round"/><circle cx="256" cy="98" r="22" fill="#fffaf0"/></svg><span>Vallabhaa Labs</span></a>
+<nav aria-label="Main"><a href="../index.html">Home</a><a href="../apps.html">Apps</a><a href="../tools/index.html" aria-current="page">Tools</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+<main id="main">
+
+<section class="wrap pagehead"><p class="eyebrow">Free tool</p><h1>Loan and EMI calculator</h1>
+<p class="lead">Work out the monthly payment (EMI), total interest and repayment schedule for a home, car or personal loan, in any currency.</p><p class="note">Runs fully in your browser. Nothing is uploaded to any server.</p></section>
+<section class="wrap tool">
+<div class="panel">
+<label class="field"><span>Currency</span><select id="cur"></select></label>
+<label class="field"><span>Loan amount</span><input id="p" type="number" min="100" step="1000" value="2500000" inputmode="numeric"></label>
+<label class="field"><span>Interest rate (% per year)</span><input id="r" type="number" min="0" max="50" step="0.05" value="8.5" inputmode="decimal"></label>
+<div class="row2">
+<label class="field"><span>Tenure</span><input id="n" type="number" min="1" max="480" value="20" inputmode="numeric"></label>
+<label class="field"><span>In</span><select id="unit"><option value="12">Years</option><option value="1">Months</option></select></label>
+</div>
+</div>
+<div class="panel">
+<p class="small">Monthly payment (EMI)</p><p id="emi" class="big">–</p>
+<div class="ebar" aria-hidden="true"><i id="bp"></i></div>
+<dl class="sum"><div><dt><span class="dot p"></span>Principal</dt><dd id="sp">–</dd></div><div><dt><span class="dot i"></span>Total interest</dt><dd id="si">–</dd></div><div><dt>Total payable</dt><dd id="st">–</dd></div></dl>
+</div>
+</section>
+<section class="wrap"><h2>Year-by-year schedule</h2><div class="scroll"><table class="sched"><thead><tr><th>Year</th><th>Principal paid</th><th>Interest paid</th><th>Balance</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="small">Uses the standard reducing-balance method that banks use. Actual payments can differ slightly with fees and rounding; check final figures with your lender. Not financial advice.</p>
+<aside class="cta noprint"><div><b>EMI Loan Calculator for Android</b><p>Compare loan offers, plan part payments and save your loans.</p></div><span class="btn soon">Android app coming soon</span></aside></section>
+<script>
+{
+
+const CURS=[['INR','₹ Indian rupee'],['USD','$ US dollar'],['EUR','€ Euro'],['GBP','£ British pound'],['AED','AED UAE dirham'],['SAR','SAR Saudi riyal'],['CAD','$ Canadian dollar'],['AUD','$ Australian dollar'],['SGD','$ Singapore dollar'],['MYR','RM Malaysian ringgit'],['IDR','Rp Indonesian rupiah'],['PHP','₱ Philippine peso'],['PKR','Rs Pakistani rupee'],['BDT','৳ Bangladeshi taka'],['LKR','Rs Sri Lankan rupee'],['NPR','Rs Nepalese rupee'],['NGN','₦ Nigerian naira'],['KES','KSh Kenyan shilling'],['ZAR','R South African rand'],['EGP','E£ Egyptian pound'],['BRL','R$ Brazilian real'],['MXN','$ Mexican peso'],['NZD','$ NZ dollar'],['QAR','QAR Qatari riyal'],['KWD','KWD Kuwaiti dinar'],['OMR','OMR Omani rial']];
+const REG={IN:'INR',US:'USD',GB:'GBP',AE:'AED',SA:'SAR',CA:'CAD',AU:'AUD',SG:'SGD',MY:'MYR',ID:'IDR',PH:'PHP',PK:'PKR',BD:'BDT',LK:'LKR',NP:'NPR',NG:'NGN',KE:'KES',ZA:'ZAR',EG:'EGP',BR:'BRL',MX:'MXN',NZ:'NZD',QA:'QAR',KW:'KWD',OM:'OMR',DE:'EUR',FR:'EUR',ES:'EUR',IT:'EUR',NL:'EUR',IE:'EUR',PT:'EUR',BE:'EUR',AT:'EUR',FI:'EUR',GR:'EUR'};
+const LOC=navigator.language||'en-IN';
+function guessCur(){const m=(LOC.split('-')[1]||'').toUpperCase();try{const r=new Intl.Locale(LOC).maximize().region;if(REG[r])return REG[r]}catch(e){}return REG[m]||'INR'}
+function fillCur(sel,val){sel.innerHTML=CURS.map(([c,n])=>`<option value="${c}">${c} · ${n.replace(/^\S+ /,'')}</option>`).join('');sel.value=val||guessCur()}
+function money(n,cur,dec){const d=dec===undefined?(Math.abs(n)>=1e5?0:2):dec;try{return new Intl.NumberFormat(cur==='INR'?'en-IN':LOC,{style:'currency',currency:cur,maximumFractionDigits:d,minimumFractionDigits:d}).format(n)}catch(e){return cur+' '+n.toFixed(d)}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+
+const $=id=>document.getElementById(id);
+fillCur($('cur'),store('vl-cur'));
+const f=x=>money(x,$('cur').value,0);
+function go(){const P=+$('p').value,R=+$('r').value/1200,N=Math.round(+$('n').value*+$('unit').value);
+ if(!(P>0&&N>0)){return}
+ const E=R?P*R*Math.pow(1+R,N)/(Math.pow(1+R,N)-1):P/N;const T=E*N,I=T-P;
+ $('emi').textContent=money(E,$('cur').value,E<1000?2:0);$('sp').textContent=f(P);$('si').textContent=f(I);$('st').textContent=f(T);
+ $('bp').style.width=(P/T*100).toFixed(1)+'%';
+ let b=P,rows='',yp=0,yi=0;for(let m=1;m<=N;m++){const it=b*R,pr=E-it;b=Math.max(0,b-pr);yp+=pr;yi+=it;
+  if(m%12===0||m===N){rows+=`<tr><td>${Math.ceil(m/12)}</td><td>${f(yp)}</td><td>${f(yi)}</td><td>${f(b)}</td></tr>`;yp=yi=0}}
+ $('tb').innerHTML=rows}
+$('cur').addEventListener('change',()=>store('vl-cur',$('cur').value));
+['p','r','n','unit','cur'].forEach(i=>$(i).addEventListener('input',go));go();
+}
+</script><section class="wrap noprint more"><h2>More free tools</h2><p><a href="photo-resizer.html">Photo and signature resizer</a> · <a href="invoice-maker.html">Invoice and quotation maker</a> · <a href="resume-maker.html">Resume maker</a> · <a href="salary-calculator.html">Salary and overtime calculator</a> · <a href="delivery-bill-calculator.html">Milk and delivery bill calculator</a> · <a href="attendance-calculator.html">Attendance percentage calculator</a> · <a href="maths-worksheets.html">Printable maths worksheets</a> · <a href="fee-receipt-maker.html">Tuition fee receipt maker</a> · <a href="tailor-measurement-sheet.html">Tailor measurement sheet</a> · <a href="bp-sugar-log.html">Printable BP and sugar log</a></p></section>
+</main>
+<footer class="foot"><div class="wrap cols">
+<div><p class="fbrand">Vallabhaa Labs</p><p>ABCD</p></div>
+<div><p><a href="mailto:contact@vallabhaalabs.in">contact@vallabhaalabs.in</a><br><a href="tel:{{PHONE_TEL}}">{{PHONE}}</a></p></div>
+<div><p><a href="../apps.html">Apps</a><br><a href="../privacy.html">Privacy policy</a><br><a href="../terms.html">Terms of use</a></p></div>
+</div><div class="wrap"><p class="copy">&copy; 2026 Vallabhaa Labs. Made in India.</p></div></footer>
+</body>
+</html>

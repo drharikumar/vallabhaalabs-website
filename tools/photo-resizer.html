@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo &amp; signature resizer: exact KB and size | Vallabhaa Labs</title>
+<meta name="description" content="Free online tool to resize a photo or signature to the exact KB and pixel size for exam, job, passport and visa forms. Runs in your browser; nothing is uploaded.">
+<link rel="canonical" href="https://vallabhaalabs.in/tools/photo-resizer.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Photo &amp; signature resizer: exact KB and size | Vallabhaa Labs">
+<meta property="og:description" content="Free online tool to resize a photo or signature to the exact KB and pixel size for exam, job, passport and visa forms. Runs in your browser; nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vallabhaalabs.in/tools/photo-resizer.html">
+<meta name="theme-color" content="#123c3a">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#123c3a"/><defs><linearGradient id="vg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d98c14"/><stop offset="1" stop-color="#ffd36b"/></linearGradient></defs><path d="M256 410 C200 400 92 340 70 236 C140 238 214 300 256 410Z" fill="#b8741a"/><path d="M256 410 C312 400 420 340 442 236 C372 238 298 300 256 410Z" fill="#b8741a"/><path d="M256 410 C186 382 122 300 120 168 C182 198 240 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C326 382 390 300 392 168 C330 198 272 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C210 340 212 214 256 146 C300 214 302 340 256 410Z" fill="#fffaf0" stroke="#d7192b" stroke-width="9" stroke-linejoin="round"/><circle cx="256" cy="98" r="22" fill="#fffaf0"/></svg><span>Vallabhaa Labs</span></a>
+<nav aria-label="Main"><a href="../index.html">Home</a><a href="../apps.html">Apps</a><a href="../tools/index.html" aria-current="page">Tools</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+<main id="main">
+
+<section class="wrap pagehead"><p class="eyebrow">Free tool</p><h1>Photo and signature resizer for online forms</h1>
+<p class="lead">Resize a photo or signature to the exact pixel size and KB range an exam, job, passport or visa form asks for, then download the JPG.</p><p class="note">Runs fully in your browser. Nothing is uploaded to any server.</p></section>
+<section class="wrap tool">
+<div class="panel">
+<label class="field"><span>1. Choose a photo or signature</span><input type="file" id="file" accept="image/*"></label>
+<label class="field"><span>2. Preset</span><select id="preset">
+<optgroup label="Exam and job forms (India)">
+<option value="200,230,20,50">Photo 200 × 230 px, 20–50 KB (common for bank and SSC-type forms)</option>
+<option value="140,60,10,20">Signature 140 × 60 px, 10–20 KB</option>
+<option value="350,450,20,100">Photo 3.5 × 4.5 cm, 350 × 450 px, 20–100 KB</option>
+</optgroup>
+<optgroup label="Passport and visa (worldwide)">
+<option value="600,600,10,240">US passport / US visa (DS-160) 600 × 600 px, up to 240 KB</option>
+<option value="413,531,30,200">35 × 45 mm (UK, EU, Schengen, India and many more) 413 × 531 px</option>
+<option value="600,600,20,300">India passport / OCI 51 × 51 mm, 600 × 600 px</option>
+<option value="591,827,30,300">Canada 50 × 70 mm, 591 × 827 px</option>
+<option value="354,472,40,120">China visa online 354 × 472 px, 40–120 KB</option>
+<option value="472,472,30,300">40 × 40 mm square, 472 × 472 px</option>
+</optgroup>
+<option value="custom">Custom size</option>
+</select></label>
+<div class="row4">
+<label class="field"><span>Width px</span><input id="w" type="number" min="20" max="4000" value="200"></label>
+<label class="field"><span>Height px</span><input id="h" type="number" min="20" max="4000" value="230"></label>
+<label class="field"><span>Min KB</span><input id="kmin" type="number" min="1" max="5000" value="20"></label>
+<label class="field"><span>Max KB</span><input id="kmax" type="number" min="2" max="5000" value="50"></label>
+</div>
+<label class="field"><span>3. Zoom, then drag the picture to frame it</span><input id="zoom" type="range" min="1" max="3" step="0.01" value="1"></label>
+<p class="small">Always check the exact size and background rules in the official notice for your exam, passport or visa. Rules change.</p>
+</div>
+<div class="panel center">
+<canvas id="cv" class="frame" width="200" height="230" aria-label="Preview"></canvas>
+<p id="info" class="result">Choose a picture to start.</p>
+<a id="dl" class="btn disabled" download="resized.jpg" href="#" aria-disabled="true">Download JPG</a>
+</div>
+</section>
+<section class="wrap"><aside class="cta noprint"><div><b>Exam Photo Resizer for Android</b><p>Resize from your phone's camera, with presets for many forms. Works offline.</p></div><span class="btn soon">Android app coming soon</span></aside></section>
+<script>
+{
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d');let img=null,ox=0,oy=0,drag=null,url=null;
+function vals(){return [+$('w').value,+$('h').value,+$('kmin').value,+$('kmax').value]}
+$('preset').onchange=()=>{const v=$('preset').value;if(v!=='custom'){const [w,h,a,b]=v.split(',');$('w').value=w;$('h').value=h;$('kmin').value=a;$('kmax').value=b}ox=oy=0;go()};
+['w','h','kmin','kmax'].forEach(i=>$(i).oninput=()=>{$('preset').value='custom';go()});
+$('zoom').oninput=()=>go();
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{img=i;ox=oy=0;go()};i.src=r.result};r.readAsDataURL(f)};
+function draw(){const [w,h]=vals();cv.width=w;cv.height=h;ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);if(!img)return;
+ const s=Math.max(w/img.width,h/img.height)*(+$('zoom').value);const dw=img.width*s,dh=img.height*s;
+ const mx=(dw-w)/2,my=(dh-h)/2;ox=Math.max(-mx,Math.min(mx,ox));oy=Math.max(-my,Math.min(my,oy));
+ ctx.imageSmoothingQuality='high';ctx.drawImage(img,(w-dw)/2+ox,(h-dh)/2+oy,dw,dh)}
+function blob(q){return new Promise(r=>cv.toBlob(r,'image/jpeg',q))}
+let busy=0;
+async function go(){draw();if(!img)return;const t=++busy;const [w,h,a,b]=vals();
+ let lo=0.05,hi=1,best=null;let top=await blob(1);
+ if(top.size<=b*1024){best=top}else{for(let k=0;k<12;k++){const m=(lo+hi)/2;const bl=await blob(m);if(t!==busy)return;if(bl.size<=b*1024){best=bl;lo=m}else hi=m}}
+ if(!best)best=await blob(0.05);
+ let out=best;
+ if(out.size<a*1024){const pad=a*1024-out.size;const buf=new Uint8Array(await out.arrayBuffer());
+  // add a JPEG comment segment so the file meets the minimum size without changing the picture
+  const parts=[];let left=pad;while(left>0){const n=Math.min(left,65000);const seg=new Uint8Array(n+4);seg[0]=0xFF;seg[1]=0xFE;seg[2]=((n+2)>>8)&255;seg[3]=(n+2)&255;parts.push(seg);left-=n+4}
+  out=new Blob([buf.slice(0,2),...parts,buf.slice(2)],{type:'image/jpeg'})}
+ if(t!==busy)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(out);
+ const kb=(out.size/1024).toFixed(1),ok=out.size>=a*1024&&out.size<=b*1024;
+ $('info').innerHTML=`${w} × ${h} px · <b>${kb} KB</b> ${ok?'<span class="ok">within range</span>':'<span class="bad">outside range, try a larger size</span>'}`;
+ const d=$('dl');d.href=url;d.classList.remove('disabled');d.removeAttribute('aria-disabled')}
+function pt(e){const r=cv.getBoundingClientRect();const p=e.touches?e.touches[0]:e;return [(p.clientX-r.left)*cv.width/r.width,(p.clientY-r.top)*cv.height/r.height]}
+cv.addEventListener('pointerdown',e=>{drag=pt(e);cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e);ox+=p[0]-drag[0];oy+=p[1]-drag[1];drag=p;draw()});
+cv.addEventListener('pointerup',()=>{drag=null;go()});
+$('dl').addEventListener('click',e=>{if($('dl').classList.contains('disabled'))e.preventDefault()});
+draw();
+}
+</script><section class="wrap noprint more"><h2>More free tools</h2><p><a href="invoice-maker.html">Invoice and quotation maker</a> · <a href="resume-maker.html">Resume maker</a> · <a href="emi-calculator.html">Loan and EMI calculator</a> · <a href="salary-calculator.html">Salary and overtime calculator</a> · <a href="delivery-bill-calculator.html">Milk and delivery bill calculator</a> · <a href="attendance-calculator.html">Attendance percentage calculator</a> · <a href="maths-worksheets.html">Printable maths worksheets</a> · <a href="fee-receipt-maker.html">Tuition fee receipt maker</a> · <a href="tailor-measurement-sheet.html">Tailor measurement sheet</a> · <a href="bp-sugar-log.html">Printable BP and sugar log</a></p></section>
+</main>
+<footer class="foot"><div class="wrap cols">
+<div><p class="fbrand">Vallabhaa Labs</p><p>ABCD</p></div>
+<div><p><a href="mailto:contact@vallabhaalabs.in">contact@vallabhaalabs.in</a><br><a href="tel:{{PHONE_TEL}}">{{PHONE}}</a></p></div>
+<div><p><a href="../apps.html">Apps</a><br><a href="../privacy.html">Privacy policy</a><br><a href="../terms.html">Terms of use</a></p></div>
+</div><div class="wrap"><p class="copy">&copy; 2026 Vallabhaa Labs. Made in India.</p></div></footer>
+</body>
+</html>

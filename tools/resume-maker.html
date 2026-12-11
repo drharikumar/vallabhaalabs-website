@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free resume maker, no watermark (PDF) | Vallabhaa Labs</title>
+<meta name="description" content="Free resume builder: fill in your details, choose a clean template and download a PDF with no watermark and no sign-up.">
+<link rel="canonical" href="https://vallabhaalabs.in/tools/resume-maker.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Free resume maker, no watermark (PDF) | Vallabhaa Labs">
+<meta property="og:description" content="Free resume builder: fill in your details, choose a clean template and download a PDF with no watermark and no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vallabhaalabs.in/tools/resume-maker.html">
+<meta name="theme-color" content="#123c3a">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#123c3a"/><defs><linearGradient id="vg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d98c14"/><stop offset="1" stop-color="#ffd36b"/></linearGradient></defs><path d="M256 410 C200 400 92 340 70 236 C140 238 214 300 256 410Z" fill="#b8741a"/><path d="M256 410 C312 400 420 340 442 236 C372 238 298 300 256 410Z" fill="#b8741a"/><path d="M256 410 C186 382 122 300 120 168 C182 198 240 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C326 382 390 300 392 168 C330 198 272 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C210 340 212 214 256 146 C300 214 302 340 256 410Z" fill="#fffaf0" stroke="#d7192b" stroke-width="9" stroke-linejoin="round"/><circle cx="256" cy="98" r="22" fill="#fffaf0"/></svg><span>Vallabhaa Labs</span></a>
+<nav aria-label="Main"><a href="../index.html">Home</a><a href="../apps.html">Apps</a><a href="../tools/index.html" aria-current="page">Tools</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+<main id="main">
+
+<section class="wrap pagehead noprint"><p class="eyebrow">Free tool</p><h1>Resume maker</h1>
+<p class="lead">Fill in your details, pick a clean template and save your resume as a PDF. Free, with no watermark and no sign-up.</p><p class="note">Runs fully in your browser. Your entries are saved only on this device.</p></section>
+<section class="wrap tool wide">
+<div class="panel noprint">
+<label class="field"><span>Template</span><select id="tpl"><option value="classic">Classic (one column)</option><option value="modern">Modern (side column)</option></select></label>
+<div class="row2e"><label class="field"><span>Full name</span><input id="name"></label><label class="field"><span>Job title</span><input id="title" placeholder="e.g. Accountant"></label></div>
+<div class="row2e"><label class="field"><span>Email</span><input id="email" type="email"></label><label class="field"><span>Phone</span><input id="phone"></label></div>
+<div class="row2e"><label class="field"><span>City, country</span><input id="loc"></label><label class="field"><span>Website or LinkedIn</span><input id="link"></label></div>
+<label class="field"><span>Profile summary (2–3 lines)</span><textarea id="summary" rows="3"></textarea></label>
+<p class="fieldhead">Work experience</p><div id="exp"></div><button type="button" class="btn small2" data-add="exp">+ Add job</button>
+<p class="fieldhead">Education</p><div id="edu"></div><button type="button" class="btn small2" data-add="edu">+ Add education</button>
+<label class="field"><span>Skills (comma separated)</span><input id="skills" placeholder="Excel, Tally, Customer service"></label>
+<label class="field"><span>Languages (comma separated)</span><input id="langs" placeholder="English, Hindi"></label>
+<p><button type="button" class="btn" id="print">Download PDF</button> <button type="button" class="btn ghostdark" id="reset">Clear all</button></p>
+<p class="small">"Download PDF" opens your browser's print window. Choose "Save as PDF" and turn off "Headers and footers".</p>
+</div>
+<div class="sheetwrap"><div class="sheet resume" id="sheet"></div></div>
+</section>
+<section class="wrap noprint"><aside class="cta noprint"><div><b>Resume Maker for Android</b><p>Build and update your resume on your phone and share it straight to job apps.</p></div><span class="btn soon">Android app coming soon</span></aside></section>
+<script>
+{
+
+const CURS=[['INR','₹ Indian rupee'],['USD','$ US dollar'],['EUR','€ Euro'],['GBP','£ British pound'],['AED','AED UAE dirham'],['SAR','SAR Saudi riyal'],['CAD','$ Canadian dollar'],['AUD','$ Australian dollar'],['SGD','$ Singapore dollar'],['MYR','RM Malaysian ringgit'],['IDR','Rp Indonesian rupiah'],['PHP','₱ Philippine peso'],['PKR','Rs Pakistani rupee'],['BDT','৳ Bangladeshi taka'],['LKR','Rs Sri Lankan rupee'],['NPR','Rs Nepalese rupee'],['NGN','₦ Nigerian naira'],['KES','KSh Kenyan shilling'],['ZAR','R South African rand'],['EGP','E£ Egyptian pound'],['BRL','R$ Brazilian real'],['MXN','$ Mexican peso'],['NZD','$ NZ dollar'],['QAR','QAR Qatari riyal'],['KWD','KWD Kuwaiti dinar'],['OMR','OMR Omani rial']];
+const REG={IN:'INR',US:'USD',GB:'GBP',AE:'AED',SA:'SAR',CA:'CAD',AU:'AUD',SG:'SGD',MY:'MYR',ID:'IDR',PH:'PHP',PK:'PKR',BD:'BDT',LK:'LKR',NP:'NPR',NG:'NGN',KE:'KES',ZA:'ZAR',EG:'EGP',BR:'BRL',MX:'MXN',NZ:'NZD',QA:'QAR',KW:'KWD',OM:'OMR',DE:'EUR',FR:'EUR',ES:'EUR',IT:'EUR',NL:'EUR',IE:'EUR',PT:'EUR',BE:'EUR',AT:'EUR',FI:'EUR',GR:'EUR'};
+const LOC=navigator.language||'en-IN';
+function guessCur(){const m=(LOC.split('-')[1]||'').toUpperCase();try{const r=new Intl.Locale(LOC).maximize().region;if(REG[r])return REG[r]}catch(e){}return REG[m]||'INR'}
+function fillCur(sel,val){sel.innerHTML=CURS.map(([c,n])=>`<option value="${c}">${c} · ${n.replace(/^\S+ /,'')}</option>`).join('');sel.value=val||guessCur()}
+function money(n,cur,dec){const d=dec===undefined?(Math.abs(n)>=1e5?0:2):dec;try{return new Intl.NumberFormat(cur==='INR'?'en-IN':LOC,{style:'currency',currency:cur,maximumFractionDigits:d,minimumFractionDigits:d}).format(n)}catch(e){return cur+' '+n.toFixed(d)}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+
+const $=id=>document.getElementById(id);const K='vl-resume';
+const BLANK={tpl:'classic',name:'',title:'',email:'',phone:'',loc:'',link:'',summary:'',skills:'',langs:'',exp:[{role:'',org:'',when:'',pts:''}],edu:[{deg:'',org:'',when:''}]};
+let S=store(K)||JSON.parse(JSON.stringify(BLANK));
+const F=['tpl','name','title','email','phone','loc','link','summary','skills','langs'];
+const SPEC={exp:[['role','Job title'],['org','Company'],['when','Dates, e.g. 2022 – now'],['pts','What you did and achieved (one per line)',1]],edu:[['deg','Degree or course'],['org','School or college'],['when','Year']]};
+function fill(){F.forEach(k=>$(k).value=S[k]||'');list('exp');list('edu')}
+function list(k){$(k).innerHTML=S[k].map((e,i)=>`<div class="entry">${SPEC[k].map(([f,l,ta])=>ta?`<textarea rows="3" placeholder="${l}" aria-label="${l}" data-l="${k}" data-i="${i}" data-f="${f}">${esc(e[f])}</textarea>`:`<input placeholder="${l}" aria-label="${l}" data-l="${k}" data-i="${i}" data-f="${f}" value="${esc(e[f])}">`).join('')}<button type="button" class="link" data-del="${k}" data-i="${i}">Remove</button></div>`).join('')}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.l){S[t.dataset.l][+t.dataset.i][t.dataset.f]=t.value;render()}else if(F.includes(t.id)){S[t.id]=t.value;render()}});
+document.addEventListener('click',e=>{const t=e.target;if(t.dataset.add){const k=t.dataset.add;S[k].push(Object.fromEntries(SPEC[k].map(([f])=>[f,''])));list(k);render()}if(t.dataset.del){S[t.dataset.del].splice(+t.dataset.i,1);list(t.dataset.del);render()}});
+$('print').onclick=()=>{document.title=(S.name||'Resume')+' resume';window.print()};
+$('reset').onclick=()=>{if(confirm('Clear everything you typed?')){S=JSON.parse(JSON.stringify(BLANK));fill();render()}};
+const nl=s=>esc(s).replace(/\n/g,'<br>');
+const csv=s=>(s||'').split(',').map(x=>x.trim()).filter(Boolean);
+function render(){
+ const contact=[S.email,S.phone,S.loc,S.link].filter(Boolean).map(esc);
+ const exp=S.exp.filter(e=>e.role||e.org).map(e=>`<div class="rjob"><p class="rrow"><b>${esc(e.role)}</b>${e.org?`, ${esc(e.org)}`:''}<span>${esc(e.when)}</span></p>${e.pts?`<ul>${e.pts.split('\n').filter(x=>x.trim()).map(x=>`<li>${esc(x.replace(/^[-•*]\s*/,''))}</li>`).join('')}</ul>`:''}</div>`).join('');
+ const edu=S.edu.filter(e=>e.deg||e.org).map(e=>`<p class="rrow"><b>${esc(e.deg)}</b>${e.org?`, ${esc(e.org)}`:''}<span>${esc(e.when)}</span></p>`).join('');
+ const sk=csv(S.skills),lg=csv(S.langs);
+ const head=`<h1>${esc(S.name)||'<span class="muted">Your name</span>'}</h1>${S.title?`<p class="rtitle">${esc(S.title)}</p>`:''}`;
+ const main=`${S.summary?`<h3>Profile</h3><p>${nl(S.summary)}</p>`:''}${exp?`<h3>Experience</h3>${exp}`:''}${edu?`<h3>Education</h3>${edu}`:''}`;
+ const side=`${sk.length?`<h3>Skills</h3><ul class="chips">${sk.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${lg.length?`<h3>Languages</h3><p>${lg.map(esc).join(', ')}</p>`:''}`;
+ $('sheet').className='sheet resume '+S.tpl;
+ $('sheet').innerHTML=S.tpl==='modern'
+  ?`<div class="rside">${head}<h3>Contact</h3><p>${contact.join('<br>')}</p>${side}</div><div class="rmain">${main}</div>`
+  :`<div class="rhead">${head}<p class="rcontact">${contact.join(' · ')}</p></div>${main}${side}`;
+ store(K,S)}
+fill();render();
+}
+</script><section class="wrap noprint more"><h2>More free tools</h2><p><a href="photo-resizer.html">Photo and signature resizer</a> · <a href="invoice-maker.html">Invoice and quotation maker</a> · <a href="emi-calculator.html">Loan and EMI calculator</a> · <a href="salary-calculator.html">Salary and overtime calculator</a> · <a href="delivery-bill-calculator.html">Milk and delivery bill calculator</a> · <a href="attendance-calculator.html">Attendance percentage calculator</a> · <a href="maths-worksheets.html">Printable maths worksheets</a> · <a href="fee-receipt-maker.html">Tuition fee receipt maker</a> · <a href="tailor-measurement-sheet.html">Tailor measurement sheet</a> · <a href="bp-sugar-log.html">Printable BP and sugar log</a></p></section>
+</main>
+<footer class="foot"><div class="wrap cols">
+<div><p class="fbrand">Vallabhaa Labs</p><p>ABCD</p></div>
+<div><p><a href="mailto:contact@vallabhaalabs.in">contact@vallabhaalabs.in</a><br><a href="tel:{{PHONE_TEL}}">{{PHONE}}</a></p></div>
+<div><p><a href="../apps.html">Apps</a><br><a href="../privacy.html">Privacy policy</a><br><a href="../terms.html">Terms of use</a></p></div>
+</div><div class="wrap"><p class="copy">&copy; 2026 Vallabhaa Labs. Made in India.</p></div></footer>
+</body>
+</html>

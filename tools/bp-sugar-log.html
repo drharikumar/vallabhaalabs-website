@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printable blood pressure &amp; sugar log sheet | Vallabhaa Labs</title>
+<meta name="description" content="Free printable blood pressure and blood sugar log sheet in large text, to record readings and medicines for your doctor.">
+<link rel="canonical" href="https://vallabhaalabs.in/tools/bp-sugar-log.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Printable blood pressure &amp; sugar log sheet | Vallabhaa Labs">
+<meta property="og:description" content="Free printable blood pressure and blood sugar log sheet in large text, to record readings and medicines for your doctor.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vallabhaalabs.in/tools/bp-sugar-log.html">
+<meta name="theme-color" content="#123c3a">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#123c3a"/><defs><linearGradient id="vg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d98c14"/><stop offset="1" stop-color="#ffd36b"/></linearGradient></defs><path d="M256 410 C200 400 92 340 70 236 C140 238 214 300 256 410Z" fill="#b8741a"/><path d="M256 410 C312 400 420 340 442 236 C372 238 298 300 256 410Z" fill="#b8741a"/><path d="M256 410 C186 382 122 300 120 168 C182 198 240 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C326 382 390 300 392 168 C330 198 272 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C210 340 212 214 256 146 C300 214 302 340 256 410Z" fill="#fffaf0" stroke="#d7192b" stroke-width="9" stroke-linejoin="round"/><circle cx="256" cy="98" r="22" fill="#fffaf0"/></svg><span>Vallabhaa Labs</span></a>
+<nav aria-label="Main"><a href="../index.html">Home</a><a href="../apps.html">Apps</a><a href="../tools/index.html" aria-current="page">Tools</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+<main id="main">
+
+<section class="wrap pagehead noprint"><p class="eyebrow">Free tool</p><h1>Printable blood pressure and sugar log</h1>
+<p class="lead">Print a large, easy-to-read log sheet to write down blood pressure, pulse, blood sugar and medicines, and take it to your doctor.</p><p class="note">Runs fully in your browser. Nothing is uploaded to any server.</p></section>
+<section class="wrap tool wide">
+<div class="panel noprint">
+<label class="field"><span>Name</span><input id="nm"></label>
+<label class="field"><span>Month</span><input id="mon" type="month"></label>
+<label class="field"><span>What to record</span><select id="what"><option value="both">Blood pressure and sugar</option><option value="bp">Blood pressure only</option><option value="sugar">Blood sugar only</option></select></label>
+<label class="field"><span>Sugar unit</span><select id="unit"><option>mg/dL</option><option>mmol/L</option></select></label>
+<label class="field"><span>Rows</span><select id="rows"><option>15</option><option selected>20</option><option>31</option></select></label>
+<label class="check"><input type="checkbox" id="bigt" checked> Extra large text</label>
+<p><button type="button" class="btn" id="print">Print or save PDF</button></p>
+<p class="small">This sheet is for keeping a record only. Ask your doctor what your readings mean.</p>
+</div>
+<div class="sheetwrap"><div class="sheet" id="sheet"></div></div>
+</section>
+<section class="wrap noprint"><aside class="cta noprint"><div><b>Pill & BP Diary for Android</b><p>Big-text medicine reminders and a BP and sugar diary you can share with your doctor.</p></div><span class="btn soon">Android app coming soon</span></aside></section>
+<script>
+{
+const $=id=>document.getElementById(id);$('mon').value=new Date().toISOString().slice(0,7);
+function render(){const w=$('what').value,u=$('unit').value,n=+$('rows').value;const t=document.createElement('div');t.textContent=$('nm').value;
+ let ml='';try{ml=new Date($('mon').value+'-01T00:00').toLocaleDateString(navigator.language,{month:'long',year:'numeric'})}catch(e){}
+ const cols=['Date','Time'].concat(w!=='sugar'?['BP (top / bottom)','Pulse']:[]).concat(w!=='bp'?[`Sugar before food (${u})`,`Sugar after food (${u})`]:[]).concat(['Medicines taken','Notes']);
+ $('sheet').className='sheet log'+($('bigt').checked?' bigt':'');
+ $('sheet').innerHTML=`<h2>Health log${ml?' · '+ml:''}</h2><p>Name: ${t.innerHTML||'______________________'}</p><table class="grid"><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${Array.from({length:n},()=>`<tr>${cols.map(()=>'<td></td>').join('')}</tr>`).join('')}</tbody></table><p class="madewith">Free printable at vallabhaalabs.in</p>`}
+['nm','mon','what','unit','rows','bigt'].forEach(i=>$(i).addEventListener('input',render));$('print').onclick=()=>window.print();render();
+}
+</script><section class="wrap noprint more"><h2>More free tools</h2><p><a href="photo-resizer.html">Photo and signature resizer</a> · <a href="invoice-maker.html">Invoice and quotation maker</a> · <a href="resume-maker.html">Resume maker</a> · <a href="emi-calculator.html">Loan and EMI calculator</a> · <a href="salary-calculator.html">Salary and overtime calculator</a> · <a href="delivery-bill-calculator.html">Milk and delivery bill calculator</a> · <a href="attendance-calculator.html">Attendance percentage calculator</a> · <a href="maths-worksheets.html">Printable maths worksheets</a> · <a href="fee-receipt-maker.html">Tuition fee receipt maker</a> · <a href="tailor-measurement-sheet.html">Tailor measurement sheet</a></p></section>
+</main>
+<footer class="foot"><div class="wrap cols">
+<div><p class="fbrand">Vallabhaa Labs</p><p>ABCD</p></div>
+<div><p><a href="mailto:contact@vallabhaalabs.in">contact@vallabhaalabs.in</a><br><a href="tel:{{PHONE_TEL}}">{{PHONE}}</a></p></div>
+<div><p><a href="../apps.html">Apps</a><br><a href="../privacy.html">Privacy policy</a><br><a href="../terms.html">Terms of use</a></p></div>
+</div><div class="wrap"><p class="copy">&copy; 2026 Vallabhaa Labs. Made in India.</p></div></footer>
+</body>
+</html>

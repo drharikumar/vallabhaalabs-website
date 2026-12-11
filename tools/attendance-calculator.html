@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attendance percentage calculator (75% rule) | Vallabhaa Labs</title>
+<meta name="description" content="Free attendance calculator: see your attendance percentage and how many classes you can miss or must attend to reach 75%.">
+<link rel="canonical" href="https://vallabhaalabs.in/tools/attendance-calculator.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Attendance percentage calculator (75% rule) | Vallabhaa Labs">
+<meta property="og:description" content="Free attendance calculator: see your attendance percentage and how many classes you can miss or must attend to reach 75%.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vallabhaalabs.in/tools/attendance-calculator.html">
+<meta name="theme-color" content="#123c3a">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#123c3a"/><defs><linearGradient id="vg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d98c14"/><stop offset="1" stop-color="#ffd36b"/></linearGradient></defs><path d="M256 410 C200 400 92 340 70 236 C140 238 214 300 256 410Z" fill="#b8741a"/><path d="M256 410 C312 400 420 340 442 236 C372 238 298 300 256 410Z" fill="#b8741a"/><path d="M256 410 C186 382 122 300 120 168 C182 198 240 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C326 382 390 300 392 168 C330 198 272 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C210 340 212 214 256 146 C300 214 302 340 256 410Z" fill="#fffaf0" stroke="#d7192b" stroke-width="9" stroke-linejoin="round"/><circle cx="256" cy="98" r="22" fill="#fffaf0"/></svg><span>Vallabhaa Labs</span></a>
+<nav aria-label="Main"><a href="../index.html">Home</a><a href="../apps.html">Apps</a><a href="../tools/index.html" aria-current="page">Tools</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+<main id="main">
+
+<section class="wrap pagehead"><p class="eyebrow">Free tool</p><h1>Attendance percentage calculator</h1>
+<p class="lead">See your attendance percentage, how many classes you can still miss, or how many you must attend to reach 75% (or any target).</p><p class="note">Runs fully in your browser. Nothing is uploaded to any server.</p></section>
+<section class="wrap tool">
+<div class="panel">
+<label class="field"><span>Classes held so far</span><input id="h" type="number" min="0" value="60" inputmode="numeric"></label>
+<label class="field"><span>Classes attended</span><input id="a" type="number" min="0" value="42" inputmode="numeric"></label>
+<label class="field"><span>Required attendance %</span><input id="p" type="number" min="1" max="100" value="75" inputmode="numeric"></label>
+</div>
+<div class="panel"><p class="small">Your attendance</p><p id="pc" class="big">–</p><div class="ebar" aria-hidden="true"><i id="bar"></i></div><p id="msg" class="result"></p></div>
+</section>
+<section class="wrap"><aside class="cta noprint"><div><b>Attendance & Salary Diary for Android</b><p>Student mode tracks every subject against the 75% rule, with a daily reminder.</p></div><span class="btn soon">Android app coming soon</span></aside></section>
+<script>
+{
+const $=id=>document.getElementById(id);
+function go(){const h=+$('h').value,a=Math.min(+$('a').value,h),p=(+$('p').value||75)/100;
+ if(!(h>0)){$('pc').textContent='–';$('msg').textContent='Enter the classes held.';return}
+ const pc=a/h*100;$('pc').textContent=pc.toFixed(1)+'%';$('bar').style.width=Math.min(100,pc)+'%';
+ if(pc>=p*100){const x=Math.floor(a/p-h);$('msg').innerHTML=x>0?`<span class="ok">On track.</span> You can miss <b>${x}</b> more class${x>1?'es':''} and stay at ${p*100}% or above.`:`<span class="ok">On track,</span> but you can't miss the next class.`}
+ else{const y=p>=1?Infinity:Math.ceil((p*h-a)/(1-p));$('msg').innerHTML=isFinite(y)?`<span class="bad">Below ${p*100}%.</span> Attend the next <b>${y}</b> class${y>1?'es':''} in a row to reach it.`:`<span class="bad">100% can't be reached after missing a class.</span>`}}
+['h','a','p'].forEach(i=>$(i).addEventListener('input',go));go();
+}
+</script><section class="wrap noprint more"><h2>More free tools</h2><p><a href="photo-resizer.html">Photo and signature resizer</a> · <a href="invoice-maker.html">Invoice and quotation maker</a> · <a href="resume-maker.html">Resume maker</a> · <a href="emi-calculator.html">Loan and EMI calculator</a> · <a href="salary-calculator.html">Salary and overtime calculator</a> · <a href="delivery-bill-calculator.html">Milk and delivery bill calculator</a> · <a href="maths-worksheets.html">Printable maths worksheets</a> · <a href="fee-receipt-maker.html">Tuition fee receipt maker</a> · <a href="tailor-measurement-sheet.html">Tailor measurement sheet</a> · <a href="bp-sugar-log.html">Printable BP and sugar log</a></p></section>
+</main>
+<footer class="foot"><div class="wrap cols">
+<div><p class="fbrand">Vallabhaa Labs</p><p>ABCD</p></div>
+<div><p><a href="mailto:contact@vallabhaalabs.in">contact@vallabhaalabs.in</a><br><a href="tel:{{PHONE_TEL}}">{{PHONE}}</a></p></div>
+<div><p><a href="../apps.html">Apps</a><br><a href="../privacy.html">Privacy policy</a><br><a href="../terms.html">Terms of use</a></p></div>
+</div><div class="wrap"><p class="copy">&copy; 2026 Vallabhaa Labs. Made in India.</p></div></footer>
+</body>
+</html>

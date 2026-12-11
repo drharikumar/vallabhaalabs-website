@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuition fee receipt maker (PDF) | Vallabhaa Labs</title>
+<meta name="description" content="Free fee receipt maker for tutors and coaches: make a tuition, music or sports class fee receipt and save it as PDF.">
+<link rel="canonical" href="https://vallabhaalabs.in/tools/fee-receipt-maker.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Tuition fee receipt maker (PDF) | Vallabhaa Labs">
+<meta property="og:description" content="Free fee receipt maker for tutors and coaches: make a tuition, music or sports class fee receipt and save it as PDF.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vallabhaalabs.in/tools/fee-receipt-maker.html">
+<meta name="theme-color" content="#123c3a">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#123c3a"/><defs><linearGradient id="vg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d98c14"/><stop offset="1" stop-color="#ffd36b"/></linearGradient></defs><path d="M256 410 C200 400 92 340 70 236 C140 238 214 300 256 410Z" fill="#b8741a"/><path d="M256 410 C312 400 420 340 442 236 C372 238 298 300 256 410Z" fill="#b8741a"/><path d="M256 410 C186 382 122 300 120 168 C182 198 240 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C326 382 390 300 392 168 C330 198 272 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C210 340 212 214 256 146 C300 214 302 340 256 410Z" fill="#fffaf0" stroke="#d7192b" stroke-width="9" stroke-linejoin="round"/><circle cx="256" cy="98" r="22" fill="#fffaf0"/></svg><span>Vallabhaa Labs</span></a>
+<nav aria-label="Main"><a href="../index.html">Home</a><a href="../apps.html">Apps</a><a href="../tools/index.html" aria-current="page">Tools</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+<main id="main">
+
+<section class="wrap pagehead noprint"><p class="eyebrow">Free tool</p><h1>Tuition fee receipt maker</h1>
+<p class="lead">Make a neat fee receipt for tuition, music, dance or sports classes and save it as a PDF to send to parents.</p><p class="note">Runs fully in your browser. Your entries are saved only on this device.</p></section>
+<section class="wrap tool wide">
+<div class="panel noprint">
+<label class="field"><span>Your name or class name, phone</span><textarea id="org" rows="2" placeholder="Bright Minds Tuition&#10;+00 0000 0000"></textarea></label>
+<div class="row3"><label class="field"><span>Receipt no.</span><input id="no" value="1"></label><label class="field"><span>Date</span><input id="date" type="date"></label><label class="field"><span>Currency</span><select id="cur"></select></label></div>
+<div class="row2e"><label class="field"><span>Student name</span><input id="stu"></label><label class="field"><span>Class / course</span><input id="course" placeholder="e.g. Grade 8 Maths"></label></div>
+<div class="row2e"><label class="field"><span>Fee for (month or period)</span><input id="period" placeholder="e.g. January 2027"></label><label class="field"><span>Amount received</span><input id="amt" type="number" min="0" value="0"></label></div>
+<div class="row2e"><label class="field"><span>Paid by</span><select id="mode"><option>Cash</option><option>UPI</option><option>Bank transfer</option><option>Card</option><option>Cheque</option><option>Mobile money</option></select></label><label class="field"><span>Balance due (optional)</span><input id="bal" type="number" min="0" value="0"></label></div>
+<label class="field"><span>Note (optional)</span><input id="note"></label>
+<p><button type="button" class="btn" id="print">Download PDF</button> <button type="button" class="btn ghostdark" id="next">Next receipt</button></p>
+</div>
+<div class="sheetwrap"><div class="sheet small" id="sheet"></div></div>
+</section>
+<section class="wrap noprint"><aside class="cta noprint"><div><b>Tutor Fee Book for Android</b><p>Track every student's fees and attendance and send reminders and receipts in seconds.</p></div><span class="btn soon">Android app coming soon</span></aside></section>
+<script>
+{
+
+const CURS=[['INR','₹ Indian rupee'],['USD','$ US dollar'],['EUR','€ Euro'],['GBP','£ British pound'],['AED','AED UAE dirham'],['SAR','SAR Saudi riyal'],['CAD','$ Canadian dollar'],['AUD','$ Australian dollar'],['SGD','$ Singapore dollar'],['MYR','RM Malaysian ringgit'],['IDR','Rp Indonesian rupiah'],['PHP','₱ Philippine peso'],['PKR','Rs Pakistani rupee'],['BDT','৳ Bangladeshi taka'],['LKR','Rs Sri Lankan rupee'],['NPR','Rs Nepalese rupee'],['NGN','₦ Nigerian naira'],['KES','KSh Kenyan shilling'],['ZAR','R South African rand'],['EGP','E£ Egyptian pound'],['BRL','R$ Brazilian real'],['MXN','$ Mexican peso'],['NZD','$ NZ dollar'],['QAR','QAR Qatari riyal'],['KWD','KWD Kuwaiti dinar'],['OMR','OMR Omani rial']];
+const REG={IN:'INR',US:'USD',GB:'GBP',AE:'AED',SA:'SAR',CA:'CAD',AU:'AUD',SG:'SGD',MY:'MYR',ID:'IDR',PH:'PHP',PK:'PKR',BD:'BDT',LK:'LKR',NP:'NPR',NG:'NGN',KE:'KES',ZA:'ZAR',EG:'EGP',BR:'BRL',MX:'MXN',NZ:'NZD',QA:'QAR',KW:'KWD',OM:'OMR',DE:'EUR',FR:'EUR',ES:'EUR',IT:'EUR',NL:'EUR',IE:'EUR',PT:'EUR',BE:'EUR',AT:'EUR',FI:'EUR',GR:'EUR'};
+const LOC=navigator.language||'en-IN';
+function guessCur(){const m=(LOC.split('-')[1]||'').toUpperCase();try{const r=new Intl.Locale(LOC).maximize().region;if(REG[r])return REG[r]}catch(e){}return REG[m]||'INR'}
+function fillCur(sel,val){sel.innerHTML=CURS.map(([c,n])=>`<option value="${c}">${c} · ${n.replace(/^\S+ /,'')}</option>`).join('');sel.value=val||guessCur()}
+function money(n,cur,dec){const d=dec===undefined?(Math.abs(n)>=1e5?0:2):dec;try{return new Intl.NumberFormat(cur==='INR'?'en-IN':LOC,{style:'currency',currency:cur,maximumFractionDigits:d,minimumFractionDigits:d}).format(n)}catch(e){return cur+' '+n.toFixed(d)}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+
+const $=id=>document.getElementById(id);const K='vl-fee';const F=['org','no','date','stu','course','period','amt','mode','bal','note'];
+let S=store(K)||{org:'',no:'1',date:new Date().toISOString().slice(0,10),stu:'',course:'',period:'',amt:0,mode:'Cash',bal:0,note:'',cur:guessCur()};
+fillCur($('cur'),S.cur);F.forEach(k=>$(k).value=S[k]);
+F.concat('cur').forEach(k=>$(k).addEventListener('input',()=>{S[k]=$(k).type==='number'?+$(k).value:$(k).value;render()}));
+$('print').onclick=()=>{document.title='Receipt '+S.no;window.print()};
+$('next').onclick=()=>{S.no=String((parseInt(S.no)||0)+1);S.stu='';S.amt=0;S.bal=0;S.note='';S.date=new Date().toISOString().slice(0,10);F.forEach(k=>$(k).value=S[k]);render()};
+function render(){const m=x=>money(x,S.cur,2);let d=S.date;try{d=new Date(S.date+'T00:00').toLocaleDateString(LOC,{day:'numeric',month:'short',year:'numeric'})}catch(e){}
+ $('sheet').innerHTML=`<div class="shead"><div class="from">${esc(S.org).replace(/\n/g,'<br>')||'<span class="muted">Your class name</span>'}</div><div class="sright"><h2>Fee receipt</h2><p><b>No.</b> ${esc(S.no)}<br><b>Date</b> ${d}</p></div></div>
+ <table class="kv"><tr><td>Student</td><td>${esc(S.stu)}</td></tr>${S.course?`<tr><td>Class / course</td><td>${esc(S.course)}</td></tr>`:''}${S.period?`<tr><td>Fee for</td><td>${esc(S.period)}</td></tr>`:''}<tr><td>Paid by</td><td>${esc(S.mode)}</td></tr><tr class="grand"><td>Amount received</td><td>${m(+S.amt||0)}</td></tr>${S.bal?`<tr><td>Balance due</td><td>${m(+S.bal)}</td></tr>`:''}</table>
+ ${S.note?`<p>${esc(S.note)}</p>`:''}<p class="sign">Signature ____________________</p><p class="madewith">Made free at vallabhaalabs.in</p>`;store(K,S)}
+render();
+}
+</script><section class="wrap noprint more"><h2>More free tools</h2><p><a href="photo-resizer.html">Photo and signature resizer</a> · <a href="invoice-maker.html">Invoice and quotation maker</a> · <a href="resume-maker.html">Resume maker</a> · <a href="emi-calculator.html">Loan and EMI calculator</a> · <a href="salary-calculator.html">Salary and overtime calculator</a> · <a href="delivery-bill-calculator.html">Milk and delivery bill calculator</a> · <a href="attendance-calculator.html">Attendance percentage calculator</a> · <a href="maths-worksheets.html">Printable maths worksheets</a> · <a href="tailor-measurement-sheet.html">Tailor measurement sheet</a> · <a href="bp-sugar-log.html">Printable BP and sugar log</a></p></section>
+</main>
+<footer class="foot"><div class="wrap cols">
+<div><p class="fbrand">Vallabhaa Labs</p><p>ABCD</p></div>
+<div><p><a href="mailto:contact@vallabhaalabs.in">contact@vallabhaalabs.in</a><br><a href="tel:{{PHONE_TEL}}">{{PHONE}}</a></p></div>
+<div><p><a href="../apps.html">Apps</a><br><a href="../privacy.html">Privacy policy</a><br><a href="../terms.html">Terms of use</a></p></div>
+</div><div class="wrap"><p class="copy">&copy; 2026 Vallabhaa Labs. Made in India.</p></div></footer>
+</body>
+</html>

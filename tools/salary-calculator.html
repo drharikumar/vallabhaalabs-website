@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salary &amp; overtime calculator | Vallabhaa Labs</title>
+<meta name="description" content="Free salary calculator: work out monthly pay from days worked, overtime hours and advances. Any currency.">
+<link rel="canonical" href="https://vallabhaalabs.in/tools/salary-calculator.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Salary &amp; overtime calculator | Vallabhaa Labs">
+<meta property="og:description" content="Free salary calculator: work out monthly pay from days worked, overtime hours and advances. Any currency.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vallabhaalabs.in/tools/salary-calculator.html">
+<meta name="theme-color" content="#123c3a">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#123c3a"/><defs><linearGradient id="vg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d98c14"/><stop offset="1" stop-color="#ffd36b"/></linearGradient></defs><path d="M256 410 C200 400 92 340 70 236 C140 238 214 300 256 410Z" fill="#b8741a"/><path d="M256 410 C312 400 420 340 442 236 C372 238 298 300 256 410Z" fill="#b8741a"/><path d="M256 410 C186 382 122 300 120 168 C182 198 240 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C326 382 390 300 392 168 C330 198 272 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C210 340 212 214 256 146 C300 214 302 340 256 410Z" fill="#fffaf0" stroke="#d7192b" stroke-width="9" stroke-linejoin="round"/><circle cx="256" cy="98" r="22" fill="#fffaf0"/></svg><span>Vallabhaa Labs</span></a>
+<nav aria-label="Main"><a href="../index.html">Home</a><a href="../apps.html">Apps</a><a href="../tools/index.html" aria-current="page">Tools</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+<main id="main">
+
+<section class="wrap pagehead"><p class="eyebrow">Free tool</p><h1>Salary and overtime calculator</h1>
+<p class="lead">Work out this month's pay from days worked, overtime hours and advances, for yourself or your staff. Any currency.</p><p class="note">Runs fully in your browser. Nothing is uploaded to any server.</p></section>
+<section class="wrap tool">
+<div class="panel">
+<div class="row2e"><label class="field"><span>Currency</span><select id="cur"></select></label><label class="field"><span>Monthly salary</span><input id="s" type="number" min="0" value="18000" inputmode="numeric"></label></div>
+<div class="row2e"><label class="field"><span>Paid days in the month</span><input id="dm" type="number" min="1" max="31" value="30"></label><label class="field"><span>Days worked (incl. paid leave)</span><input id="dw" type="number" min="0" max="31" step="0.5" value="26"></label></div>
+<div class="row2e"><label class="field"><span>Working hours per day</span><input id="hd" type="number" min="1" max="24" step="0.5" value="8"></label><label class="field"><span>Overtime hours</span><input id="ot" type="number" min="0" step="0.5" value="10"></label></div>
+<div class="row2e"><label class="field"><span>Overtime rate</span><select id="rate"><option value="1">1× normal pay</option><option value="1.5">1.5× normal pay</option><option value="2" selected>2× normal pay</option></select></label><label class="field"><span>Advance / deductions</span><input id="adv" type="number" min="0" value="0"></label></div>
+</div>
+<div class="panel"><p class="small">Pay for this month</p><p id="net" class="big">–</p>
+<dl class="sum"><div><dt>Pay per day</dt><dd id="pd">–</dd></div><div><dt>Pay for days worked</dt><dd id="pw">–</dd></div><div><dt>Overtime pay</dt><dd id="po">–</dd></div><div><dt>Advance / deductions</dt><dd id="pa">–</dd></div></dl>
+<p class="small">Based on salary ÷ paid days. Check the rules in your contract or local labour law; they vary by country.</p></div>
+</section>
+<section class="wrap"><aside class="cta noprint"><div><b>Attendance & Salary Diary for Android</b><p>Mark attendance daily and get overtime, advances and salary worked out every month.</p></div><span class="btn soon">Android app coming soon</span></aside></section>
+<script>
+{
+
+const CURS=[['INR','₹ Indian rupee'],['USD','$ US dollar'],['EUR','€ Euro'],['GBP','£ British pound'],['AED','AED UAE dirham'],['SAR','SAR Saudi riyal'],['CAD','$ Canadian dollar'],['AUD','$ Australian dollar'],['SGD','$ Singapore dollar'],['MYR','RM Malaysian ringgit'],['IDR','Rp Indonesian rupiah'],['PHP','₱ Philippine peso'],['PKR','Rs Pakistani rupee'],['BDT','৳ Bangladeshi taka'],['LKR','Rs Sri Lankan rupee'],['NPR','Rs Nepalese rupee'],['NGN','₦ Nigerian naira'],['KES','KSh Kenyan shilling'],['ZAR','R South African rand'],['EGP','E£ Egyptian pound'],['BRL','R$ Brazilian real'],['MXN','$ Mexican peso'],['NZD','$ NZ dollar'],['QAR','QAR Qatari riyal'],['KWD','KWD Kuwaiti dinar'],['OMR','OMR Omani rial']];
+const REG={IN:'INR',US:'USD',GB:'GBP',AE:'AED',SA:'SAR',CA:'CAD',AU:'AUD',SG:'SGD',MY:'MYR',ID:'IDR',PH:'PHP',PK:'PKR',BD:'BDT',LK:'LKR',NP:'NPR',NG:'NGN',KE:'KES',ZA:'ZAR',EG:'EGP',BR:'BRL',MX:'MXN',NZ:'NZD',QA:'QAR',KW:'KWD',OM:'OMR',DE:'EUR',FR:'EUR',ES:'EUR',IT:'EUR',NL:'EUR',IE:'EUR',PT:'EUR',BE:'EUR',AT:'EUR',FI:'EUR',GR:'EUR'};
+const LOC=navigator.language||'en-IN';
+function guessCur(){const m=(LOC.split('-')[1]||'').toUpperCase();try{const r=new Intl.Locale(LOC).maximize().region;if(REG[r])return REG[r]}catch(e){}return REG[m]||'INR'}
+function fillCur(sel,val){sel.innerHTML=CURS.map(([c,n])=>`<option value="${c}">${c} · ${n.replace(/^\S+ /,'')}</option>`).join('');sel.value=val||guessCur()}
+function money(n,cur,dec){const d=dec===undefined?(Math.abs(n)>=1e5?0:2):dec;try{return new Intl.NumberFormat(cur==='INR'?'en-IN':LOC,{style:'currency',currency:cur,maximumFractionDigits:d,minimumFractionDigits:d}).format(n)}catch(e){return cur+' '+n.toFixed(d)}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+
+const $=id=>document.getElementById(id);fillCur($('cur'),store('vl-cur'));
+function go(){const c=$('cur').value,m=x=>money(x,c,0);const s=+$('s').value,dm=+$('dm').value||30,dw=+$('dw').value,hd=+$('hd').value||8,ot=+$('ot').value,r=+$('rate').value,adv=+$('adv').value;
+ const pd=s/dm,pw=pd*dw,po=pd/hd*r*ot,net=pw+po-adv;
+ $('pd').textContent=money(pd,c,2);$('pw').textContent=m(pw);$('po').textContent=m(po);$('pa').textContent='−'+m(adv);$('net').textContent=m(net)}
+$('cur').addEventListener('change',()=>store('vl-cur',$('cur').value));
+['cur','s','dm','dw','hd','ot','rate','adv'].forEach(i=>$(i).addEventListener('input',go));go();
+}
+</script><section class="wrap noprint more"><h2>More free tools</h2><p><a href="photo-resizer.html">Photo and signature resizer</a> · <a href="invoice-maker.html">Invoice and quotation maker</a> · <a href="resume-maker.html">Resume maker</a> · <a href="emi-calculator.html">Loan and EMI calculator</a> · <a href="delivery-bill-calculator.html">Milk and delivery bill calculator</a> · <a href="attendance-calculator.html">Attendance percentage calculator</a> · <a href="maths-worksheets.html">Printable maths worksheets</a> · <a href="fee-receipt-maker.html">Tuition fee receipt maker</a> · <a href="tailor-measurement-sheet.html">Tailor measurement sheet</a> · <a href="bp-sugar-log.html">Printable BP and sugar log</a></p></section>
+</main>
+<footer class="foot"><div class="wrap cols">
+<div><p class="fbrand">Vallabhaa Labs</p><p>ABCD</p></div>
+<div><p><a href="mailto:contact@vallabhaalabs.in">contact@vallabhaalabs.in</a><br><a href="tel:{{PHONE_TEL}}">{{PHONE}}</a></p></div>
+<div><p><a href="../apps.html">Apps</a><br><a href="../privacy.html">Privacy policy</a><br><a href="../terms.html">Terms of use</a></p></div>
+</div><div class="wrap"><p class="copy">&copy; 2026 Vallabhaa Labs. Made in India.</p></div></footer>
+</body>
+</html>

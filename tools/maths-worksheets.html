@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free printable maths worksheets with answers | Vallabhaa Labs</title>
+<meta name="description" content="Free printable maths worksheets generator: addition, subtraction, multiplication, division and times tables, with answer keys.">
+<link rel="canonical" href="https://vallabhaalabs.in/tools/maths-worksheets.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Free printable maths worksheets with answers | Vallabhaa Labs">
+<meta property="og:description" content="Free printable maths worksheets generator: addition, subtraction, multiplication, division and times tables, with answer keys.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vallabhaalabs.in/tools/maths-worksheets.html">
+<meta name="theme-color" content="#123c3a">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#123c3a"/><defs><linearGradient id="vg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d98c14"/><stop offset="1" stop-color="#ffd36b"/></linearGradient></defs><path d="M256 410 C200 400 92 340 70 236 C140 238 214 300 256 410Z" fill="#b8741a"/><path d="M256 410 C312 400 420 340 442 236 C372 238 298 300 256 410Z" fill="#b8741a"/><path d="M256 410 C186 382 122 300 120 168 C182 198 240 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C326 382 390 300 392 168 C330 198 272 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C210 340 212 214 256 146 C300 214 302 340 256 410Z" fill="#fffaf0" stroke="#d7192b" stroke-width="9" stroke-linejoin="round"/><circle cx="256" cy="98" r="22" fill="#fffaf0"/></svg><span>Vallabhaa Labs</span></a>
+<nav aria-label="Main"><a href="../index.html">Home</a><a href="../apps.html">Apps</a><a href="../tools/index.html" aria-current="page">Tools</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+<main id="main">
+
+<section class="wrap pagehead noprint"><p class="eyebrow">Free tool</p><h1>Printable maths worksheets</h1>
+<p class="lead">Make a new practice sheet in one click: addition, subtraction, multiplication, division or times tables, with an answer key. For parents, teachers and tutors.</p><p class="note">Runs fully in your browser. Nothing is uploaded to any server.</p></section>
+<section class="wrap tool wide">
+<div class="panel noprint">
+<label class="field"><span>Topic</span><select id="op">
+<option value="+">Addition</option><option value="-">Subtraction</option><option value="x">Multiplication</option><option value="/">Division (no remainders)</option><option value="t">Times table</option><option value="pm">Mixed addition and subtraction</option><option value="all">Mixed, all four</option></select></label>
+<label class="field" id="tblf" hidden><span>Which table</span><select id="tbl"></select></label>
+<label class="field"><span>Level</span><select id="lvl">
+<option value="1">Easy: numbers up to 10</option><option value="2" selected>Medium: numbers up to 99</option><option value="3">Hard: numbers up to 999</option><option value="4">Harder: numbers up to 9,999</option></select></label>
+<div class="row2e">
+<label class="field"><span>Questions</span><select id="cnt"><option>20</option><option selected>30</option><option>40</option><option>50</option></select></label>
+<label class="field"><span>Layout</span><select id="lay"><option value="row">In a line (5 + 3 = __)</option><option value="col">Stacked (column method)</option></select></label>
+</div>
+<label class="field"><span>Sheet title</span><input id="ttl" value="Maths practice"></label>
+<label class="check"><input type="checkbox" id="key" checked> Add an answer key on a second page</label>
+<p><button type="button" class="btn ghostdark" id="new">New questions</button> <button type="button" class="btn" id="print">Print or save PDF</button></p>
+</div>
+<div class="sheetwrap"><div class="sheet ws" id="sheet"></div></div>
+</section>
+<section class="wrap noprint"><aside class="cta noprint"><div><b>Our maths practice apps for Android</b><p>Times Tables Trainer and Maths Practice give children instant feedback, levels and progress, with no ads.</p></div><span class="btn soon">Android app coming soon</span></aside></section>
+<script>
+{
+const $=id=>document.getElementById(id);
+$('tbl').innerHTML=Array.from({length:19},(_,i)=>`<option>${i+2}</option>`).join('');
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const MAX={1:10,2:99,3:999,4:9999};
+let Q=[];
+function one(op,lv){const M=MAX[lv],lo=lv==1?0:Math.ceil(M/10);
+ if(op==='pm')op=Math.random()<.5?'+':'-';if(op==='all')op='+-x/'[R(0,3)];
+ if(op==='+'){const a=R(lo,M),b=R(lo,M);return [a,'+',b,a+b]}
+ if(op==='-'){let a=R(lo,M),b=R(lo,M);if(b>a)[a,b]=[b,a];return [a,'−',b,a-b]}
+ if(op==='x'){const a=R(lv==1?0:2,lv<=2?(lv==1?10:20):M>999?999:99),b=R(lv==1?0:2,lv>=3?(lv==4?99:12):10);return [a,'×',b,a*b]}
+ if(op==='/'){const b=R(2,lv==1?5:lv==2?10:lv==3?12:25),q=R(1,lv==1?10:lv==2?12:lv==3?99:999);return [b*q,'÷',b,q]}
+ if(op==='t'){const t=+$('tbl').value,b=R(1,12);return [b,'×',t,b*t]}}
+function make(){const n=+$('cnt').value,op=$('op').value,lv=+$('lvl').value;Q=[];
+ if(op==='t'){const t=+$('tbl').value;const base=Array.from({length:12},(_,i)=>[i+1,'×',t,(i+1)*t]);while(Q.length<n)Q.push(...base.slice().sort(()=>Math.random()-.5));Q=Q.slice(0,n)}
+ else{const seen=new Set();let tries=0;while(Q.length<n&&tries<5000){tries++;const q=one(op,lv);const k=q.join();if(seen.has(k)&&tries<4000)continue;seen.add(k);Q.push(q)}}
+ render()}
+function cell(q,i,ans){const v=ans?`<b>${q[3]}</b>`:'';return $('lay').value==='col'
+ ?`<div class="wq col"><span class="qn">${i+1}.</span><div class="stack"><div>${q[0]}</div><div>${q[1]} ${q[2]}</div><div class="line">${v||'&nbsp;'}</div></div></div>`
+ :`<div class="wq"><span class="qn">${i+1}.</span> ${q[0]} ${q[1]} ${q[2]} = ${v||'<span class="blank"></span>'}</div>`}
+function render(){const t=document.createElement('div');t.textContent=$('ttl').value;const title=t.innerHTML;const cols=$('lay').value==='col'?'c5':'c3';
+ $('sheet').innerHTML=`<div class="wshead"><h2>${title}</h2><p>Name ________________ &nbsp; Date ___________ &nbsp; Score ____ / ${Q.length}</p></div><div class="wgrid ${cols}">${Q.map((q,i)=>cell(q,i,false)).join('')}</div><p class="madewith">Free worksheets at vallabhaalabs.in</p>`
+ +($('key').checked?`<div class="pagebreak"></div><div class="wshead"><h2>${title}: answers</h2></div><div class="wgrid ${cols} keyg">${Q.map((q,i)=>cell(q,i,true)).join('')}</div>`:'')}
+$('op').onchange=()=>{$('tblf').hidden=$('op').value!=='t';make()};
+['lvl','cnt'].forEach(i=>$(i).onchange=make);['lay','key','ttl'].forEach(i=>$(i).addEventListener('input',render));$('tbl').onchange=make;
+$('new').onclick=make;$('print').onclick=()=>window.print();
+make();
+}
+</script><section class="wrap noprint more"><h2>More free tools</h2><p><a href="photo-resizer.html">Photo and signature resizer</a> · <a href="invoice-maker.html">Invoice and quotation maker</a> · <a href="resume-maker.html">Resume maker</a> · <a href="emi-calculator.html">Loan and EMI calculator</a> · <a href="salary-calculator.html">Salary and overtime calculator</a> · <a href="delivery-bill-calculator.html">Milk and delivery bill calculator</a> · <a href="attendance-calculator.html">Attendance percentage calculator</a> · <a href="fee-receipt-maker.html">Tuition fee receipt maker</a> · <a href="tailor-measurement-sheet.html">Tailor measurement sheet</a> · <a href="bp-sugar-log.html">Printable BP and sugar log</a></p></section>
+</main>
+<footer class="foot"><div class="wrap cols">
+<div><p class="fbrand">Vallabhaa Labs</p><p>ABCD</p></div>
+<div><p><a href="mailto:contact@vallabhaalabs.in">contact@vallabhaalabs.in</a><br><a href="tel:{{PHONE_TEL}}">{{PHONE}}</a></p></div>
+<div><p><a href="../apps.html">Apps</a><br><a href="../privacy.html">Privacy policy</a><br><a href="../terms.html">Terms of use</a></p></div>
+</div><div class="wrap"><p class="copy">&copy; 2026 Vallabhaa Labs. Made in India.</p></div></footer>
+</body>
+</html>
