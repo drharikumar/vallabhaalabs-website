@@ -258,3 +258,8 @@ body:not([data-emode=select]) .eov{cursor:crosshair}
 .epwrap.deleted .epage{opacity:.25}.epwrap.rotated .eov{pointer-events:none}
 .sigdlg{border:0;border-radius:16px;padding:20px;max-width:min(640px,94vw);width:100%}.sigdlg::backdrop{background:rgba(0,0,0,.4)}
 .echk{gap:6px}
+.epage .efield{position:absolute;z-index:5;min-height:0 !important;max-width:none;line-height:1.1;appearance:auto;box-sizing:border-box;border:1px solid #2563eb;background:rgba(219,234,254,.55);padding:0 3px !important;font-family:Arial,sans-serif;margin:0;border-radius:2px}
+.epage input.efield[type=checkbox],.epage input.efield[type=radio]{accent-color:#2563eb;padding:0}
+@media (max-width:700px){.etools{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding:8px 0}
+.etools>*{flex-shrink:0}.etools button,.etools label{white-space:nowrap}.etools .esep{display:none}
+.etools .btn{position:sticky;right:0;box-shadow:-10px 0 10px var(--card)}}
