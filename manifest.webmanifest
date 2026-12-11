@@ -1,0 +1,23 @@
+{
+ "name": "Vallabhaa Labs free tools",
+ "short_name": "Vallabhaa Tools",
+ "description": "Free tools for PDFs, photos, invoices and everyday calculations. Work offline after first use.",
+ "start_url": "./tools/index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fbf8f2",
+ "theme_color": "#123c3a",
+ "icons": [
+  {
+   "src": "logo-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "logo-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
