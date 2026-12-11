@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Days between dates calculator | Vallabhaa Labs</title>
+<meta name="description" content="Free date calculator: count days, weeks, months and working days between two dates, or add and subtract days from a date.">
+<link rel="canonical" href="https://vallabhaalabs.in/tools/date-calculator.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Days between dates calculator | Vallabhaa Labs">
+<meta property="og:description" content="Free date calculator: count days, weeks, months and working days between two dates, or add and subtract days from a date.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vallabhaalabs.in/tools/date-calculator.html">
+<meta property="og:site_name" content="Vallabhaa Labs">
+<meta property="og:image" content="https://vallabhaalabs.in/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#123c3a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Days between dates","url":"https://vallabhaalabs.in/tools/date-calculator.html","description":"Free date calculator: count days, weeks, months and working days between two dates, or add and subtract days from a date.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Vallabhaa Labs","url":"https://vallabhaalabs.in/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vallabhaalabs.in/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://vallabhaalabs.in/tools/"},{"@type":"ListItem","position":3,"name":"Days between dates","item":"https://vallabhaalabs.in/tools/date-calculator.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many days are there between two dates?","acceptedAnswer":{"@type":"Answer","text":"Enter both dates. By default the start day is not counted; tick 'include the end date' to count both days, as for leave or hotel stays."}},{"@type":"Question","name":"What are working days?","acceptedAnswer":{"@type":"Answer","text":"Monday to Friday. Public holidays are not taken out because they differ by country and region."}},{"@type":"Question","name":"How do I find a date 90 days from today?","acceptedAnswer":{"@type":"Answer","text":"In the second box, leave today's date, choose Add, type 90 and choose Days."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#123c3a"/><defs><linearGradient id="vg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d98c14"/><stop offset="1" stop-color="#ffd36b"/></linearGradient></defs><path d="M256 410 C200 400 92 340 70 236 C140 238 214 300 256 410Z" fill="#b8741a"/><path d="M256 410 C312 400 420 340 442 236 C372 238 298 300 256 410Z" fill="#b8741a"/><path d="M256 410 C186 382 122 300 120 168 C182 198 240 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C326 382 390 300 392 168 C330 198 272 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C210 340 212 214 256 146 C300 214 302 340 256 410Z" fill="#fffaf0" stroke="#d7192b" stroke-width="9" stroke-linejoin="round"/><circle cx="256" cy="98" r="22" fill="#fffaf0"/></svg><span>Vallabhaa Labs</span></a>
+<nav aria-label="Main"><a href="../index.html">Home</a><a href="../apps.html">Apps</a><a href="../tools/index.html" aria-current="page">Tools</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+<main id="main">
+<nav class="wrap crumbs noprint" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html">Free tools</a> <span aria-hidden="true">›</span> <span aria-current="page">Days between dates</span></nav>
+<section class="wrap pagehead"><p class="eyebrow">Free tool</p><h1>Days between dates calculator</h1>
+<p class="lead">Count the days, weeks, months and working days between two dates, or add and subtract days from a date to find a deadline.</p><p class="note">Runs fully in your browser. Nothing is uploaded to any server.</p></section>
+<section class="wrap tool">
+<div class="panel"><h2 class="h3">Days between two dates</h2>
+<div class="row2e"><label class="field"><span>Start date</span><input id="a" type="date"></label><label class="field"><span>End date</span><input id="b" type="date"></label></div>
+<label class="check"><input id="inc" type="checkbox"> Include the end date (count both days)</label>
+<p id="r1" class="big">–</p><dl class="sum"><div><dt>Weeks</dt><dd id="w1">–</dd></div><div><dt>Months and days</dt><dd id="m1">–</dd></div><div><dt>Working days (Mon–Fri)</dt><dd id="k1">–</dd></div></dl>
+</div>
+<div class="panel"><h2 class="h3">Add or subtract from a date</h2>
+<label class="field"><span>Start date</span><input id="s" type="date"></label>
+<div class="row3"><label class="field"><span>Add or subtract</span><select id="op"><option value="1">Add</option><option value="-1">Subtract</option></select></label><label class="field"><span>Number</span><input id="n" type="number" value="90" inputmode="numeric"></label><label class="field"><span>Unit</span><select id="u"><option value="d">Days</option><option value="w">Weeks</option><option value="m">Months</option><option value="y">Years</option><option value="bd">Working days</option></select></label></div>
+<p class="small">Result</p><p id="r2" class="big">–</p>
+</div>
+</section>
+<section class="wrap"><aside class="cta noprint"><div><b>Attendance & Salary Diary for Android</b><p>Counts working days, leave and overtime for you every month.</p></div><span class="btn soon">Android app coming soon</span></aside></section>
+<script>
+{
+const $=id=>document.getElementById(id);
+const P=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const t=new Date();$('a').value=iso(t);$('s').value=iso(t);$('b').value=iso(new Date(t.getFullYear(),11,31));
+const L=d=>d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function one(){if(!$('a').value||!$('b').value)return;let a=P($('a').value),b=P($('b').value),sign=1;if(b<a){[a,b]=[b,a];sign=-1}
+ let days=Math.round((b-a)/864e5)+($('inc').checked?1:0);$('r1').textContent=(sign<0?'−':'')+days.toLocaleString()+' day'+(days===1?'':'s');
+ $('w1').textContent=Math.floor(days/7)+' weeks, '+days%7+' days';
+ const e=new Date(b);if($('inc').checked)e.setDate(e.getDate()+1);let y=e.getFullYear()-a.getFullYear(),m=e.getMonth()-a.getMonth()+12*y,d=e.getDate()-a.getDate();if(d<0){m--;d+=new Date(e.getFullYear(),e.getMonth(),0).getDate()}
+ $('m1').textContent=m+' month'+(m===1?'':'s')+', '+d+' day'+(d===1?'':'s');
+ let k=0;const c=new Date(a);const end=$('inc').checked?b:new Date(b.getTime()-864e5);if(days<=40000){while(c<=end){const w=c.getDay();if(w&&w<6)k++;c.setDate(c.getDate()+1)}}$('k1').textContent=k.toLocaleString()}
+function two(){if(!$('s').value)return;const d=P($('s').value),n=(+$('n').value||0)*+$('op').value,u=$('u').value;
+ if(u==='d')d.setDate(d.getDate()+n);if(u==='w')d.setDate(d.getDate()+7*n);
+ if(u==='m'||u==='y'){const day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+(u==='y'?12*n:n));d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()))}
+ if(u==='bd'){let left=Math.abs(n);const st=Math.sign(n)||1;while(left>0&&left<100000){d.setDate(d.getDate()+st);const w=d.getDay();if(w&&w<6)left--}}
+ $('r2').textContent=L(d)}
+['a','b','inc'].forEach(i=>$(i).addEventListener('input',one));['s','op','n','u'].forEach(i=>$(i).addEventListener('input',two));one();two();
+}
+</script><section class="wrap narrow prose help noprint"><h2>About the days between dates</h2><p>Useful for notice periods, leave, project deadlines, visa stays and counting down to an event.</p><h2>How to use it</h2><ol><li>To count days, enter a start date and an end date.</li><li>Tick &#x27;include the end date&#x27; if both days should count.</li><li>To find a deadline, enter a date and add or subtract days, weeks, months or working days.</li></ol><h2>Questions people ask</h2><details><summary>How many days are there between two dates?</summary><p>Enter both dates. By default the start day is not counted; tick &#x27;include the end date&#x27; to count both days, as for leave or hotel stays.</p></details><details><summary>What are working days?</summary><p>Monday to Friday. Public holidays are not taken out because they differ by country and region.</p></details><details><summary>How do I find a date 90 days from today?</summary><p>In the second box, leave today&#x27;s date, choose Add, type 90 and choose Days.</p></details></section><section class="wrap noprint more"><h2>Related tools</h2><ul class="rel"><li><a href="percentage-calculator.html">Percentage calculator</a></li><li><a href="age-calculator.html">Age calculator</a></li></ul><h2>More free tools</h2><p><a href="photo-resizer.html">Photo and signature resizer</a> · <a href="image-to-pdf.html">Image to PDF converter</a> · <a href="image-compressor.html">Image compressor</a> · <a href="invoice-maker.html">Invoice and quotation maker</a> · <a href="tailor-measurement-sheet.html">Tailor measurement sheet</a> · <a href="qr-code-generator.html">QR code generator</a> · <a href="gst-vat-calculator.html">GST and VAT calculator</a> · <a href="emi-calculator.html">Loan and EMI calculator</a> · <a href="salary-calculator.html">Salary and overtime calculator</a> · <a href="delivery-bill-calculator.html">Milk and delivery bill calculator</a> · <a href="sip-calculator.html">SIP and compound interest calculator</a> · <a href="resume-maker.html">Resume maker</a> · <a href="word-counter.html">Word counter</a> · <a href="attendance-calculator.html">Attendance percentage calculator</a> · <a href="maths-worksheets.html">Printable maths worksheets</a> · <a href="fee-receipt-maker.html">Tuition fee receipt maker</a> · <a href="multiplication-chart.html">Multiplication chart</a> · <a href="bp-sugar-log.html">Printable BP and sugar log</a> · <a href="bmi-calculator.html">BMI calculator</a></p></section>
+</main>
+<footer class="foot"><div class="wrap cols">
+<div><p class="fbrand">Vallabhaa Labs</p><p>ABCD</p></div>
+<div><p><a href="mailto:contact@vallabhaalabs.in">contact@vallabhaalabs.in</a></p></div>
+<div><p><a href="../apps.html">Apps</a><br><a href="../tools/index.html">Free tools</a><br><a href="../privacy.html">Privacy policy</a><br><a href="../terms.html">Terms of use</a></p></div>
+<div class="ftools"><p class="fbrand">Popular tools</p><p><a href="../tools/image-to-pdf.html">Image to PDF converter</a><br><a href="../tools/image-compressor.html">Image compressor</a><br><a href="../tools/photo-resizer.html">Photo and signature resizer</a><br><a href="../tools/qr-code-generator.html">QR code generator</a><br><a href="../tools/invoice-maker.html">Invoice and quotation maker</a><br><a href="../tools/resume-maker.html">Resume maker</a><br><a href="../tools/emi-calculator.html">Loan and EMI calculator</a><br><a href="../tools/gst-vat-calculator.html">GST and VAT calculator</a><br><a href="../tools/age-calculator.html">Age calculator</a><br><a href="../tools/percentage-calculator.html">Percentage calculator</a></p></div>
+</div><div class="wrap"><p class="copy">&copy; 2026 Vallabhaa Labs. Made in India.</p></div></footer>
+</body>
+</html>

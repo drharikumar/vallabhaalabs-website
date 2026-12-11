@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Age calculator: exact age &amp; age on a date | Vallabhaa Labs</title>
+<meta name="description" content="Free age calculator: find your exact age in years, months and days, your age as on a given date for exam eligibility, and days to your next birthday.">
+<link rel="canonical" href="https://vallabhaalabs.in/tools/age-calculator.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Age calculator: exact age &amp; age on a date | Vallabhaa Labs">
+<meta property="og:description" content="Free age calculator: find your exact age in years, months and days, your age as on a given date for exam eligibility, and days to your next birthday.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vallabhaalabs.in/tools/age-calculator.html">
+<meta property="og:site_name" content="Vallabhaa Labs">
+<meta property="og:image" content="https://vallabhaalabs.in/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#123c3a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Age calculator","url":"https://vallabhaalabs.in/tools/age-calculator.html","description":"Free age calculator: find your exact age in years, months and days, your age as on a given date for exam eligibility, and days to your next birthday.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Vallabhaa Labs","url":"https://vallabhaalabs.in/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vallabhaalabs.in/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://vallabhaalabs.in/tools/"},{"@type":"ListItem","position":3,"name":"Age calculator","item":"https://vallabhaalabs.in/tools/age-calculator.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I find my age as on a certain date?","acceptedAnswer":{"@type":"Answer","text":"Enter your date of birth and change 'Age on this date' to the date in the notice. Exam forms often use a fixed date such as 1 January or 1 August."}},{"@type":"Question","name":"How is age calculated in years, months and days?","acceptedAnswer":{"@type":"Answer","text":"Full years first, then full months, then the remaining days, the same way it is counted for official forms."}},{"@type":"Question","name":"What about birthdays on 29 February?","acceptedAnswer":{"@type":"Answer","text":"In years without 29 February, the next birthday is shown as 1 March."}},{"@type":"Question","name":"Is my date of birth stored?","acceptedAnswer":{"@type":"Answer","text":"No. Nothing is saved or uploaded."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#123c3a"/><defs><linearGradient id="vg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d98c14"/><stop offset="1" stop-color="#ffd36b"/></linearGradient></defs><path d="M256 410 C200 400 92 340 70 236 C140 238 214 300 256 410Z" fill="#b8741a"/><path d="M256 410 C312 400 420 340 442 236 C372 238 298 300 256 410Z" fill="#b8741a"/><path d="M256 410 C186 382 122 300 120 168 C182 198 240 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C326 382 390 300 392 168 C330 198 272 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C210 340 212 214 256 146 C300 214 302 340 256 410Z" fill="#fffaf0" stroke="#d7192b" stroke-width="9" stroke-linejoin="round"/><circle cx="256" cy="98" r="22" fill="#fffaf0"/></svg><span>Vallabhaa Labs</span></a>
+<nav aria-label="Main"><a href="../index.html">Home</a><a href="../apps.html">Apps</a><a href="../tools/index.html" aria-current="page">Tools</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+<main id="main">
+<nav class="wrap crumbs noprint" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html">Free tools</a> <span aria-hidden="true">›</span> <span aria-current="page">Age calculator</span></nav>
+<section class="wrap pagehead"><p class="eyebrow">Free tool</p><h1>Age calculator</h1>
+<p class="lead">Find your exact age in years, months and days, your age on any date (for exam and job eligibility), and how long until your next birthday.</p><p class="note">Runs fully in your browser. Nothing is uploaded to any server.</p></section>
+<section class="wrap tool">
+<div class="panel">
+<label class="field"><span>Date of birth</span><input id="dob" type="date" value="2000-01-15"></label>
+<label class="field"><span>Age on this date</span><input id="on" type="date"></label>
+<p class="small">For exam forms, enter the "age as on" date from the official notice (for example 1 August of the exam year).</p>
+</div>
+<div class="panel"><p class="small">Age</p><p id="age" class="big">–</p>
+<dl class="sum"><div><dt>Total months</dt><dd id="tm">–</dd></div><div><dt>Total weeks</dt><dd id="tw">–</dd></div><div><dt>Total days</dt><dd id="td">–</dd></div><div><dt>Born on a</dt><dd id="wd">–</dd></div><div><dt>Next birthday</dt><dd id="nb">–</dd></div></dl></div>
+</section>
+<section class="wrap"><aside class="cta noprint"><div><b>Exam Photo Resizer for Android</b><p>Filling in an exam form? Get the photo and signature sizes right from your phone.</p></div><span class="btn soon">Android app coming soon</span></aside></section>
+<script>
+{
+const $=id=>document.getElementById(id);
+const P=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+$('on').value=iso(new Date());
+const fmt=n=>n.toLocaleString();const pl=(n,w)=>n+' '+w+(n===1?'':'s');
+function diff(a,b){let y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth(),d=b.getDate()-a.getDate();if(d<0){m--;d+=new Date(b.getFullYear(),b.getMonth(),0).getDate()}if(m<0){y--;m+=12}return [y,m,d]}
+function go(){if(!$('dob').value||!$('on').value)return;const a=P($('dob').value),b=P($('on').value);
+ if(b<a){$('age').textContent='The second date is before the birth date';return}
+ const [y,m,d]=diff(a,b),days=Math.round((b-a)/864e5);
+ $('age').textContent=`${pl(y,'year')}, ${pl(m,'month')}, ${pl(d,'day')}`;$('tm').textContent=fmt(y*12+m);$('tw').textContent=fmt(Math.floor(days/7))+' weeks '+(days%7)+' days';$('td').textContent=fmt(days);
+ $('wd').textContent=a.toLocaleDateString(undefined,{weekday:'long'});
+ let n=new Date(b.getFullYear(),a.getMonth(),a.getDate());if(n.getMonth()!==a.getMonth())n=new Date(b.getFullYear(),2,1);if(n<=b){n=new Date(b.getFullYear()+1,a.getMonth(),a.getDate());if(n.getMonth()!==a.getMonth())n=new Date(b.getFullYear()+1,2,1)}
+ const left=Math.round((n-b)/864e5);$('nb').textContent=(left===365||left===366)&&n.getDate()===b.getDate()&&n.getMonth()===b.getMonth()?'Today! Happy birthday':`in ${pl(left,'day')} (${n.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'})}), turning ${y+1}`}
+['dob','on'].forEach(i=>$(i).addEventListener('input',go));go();
+}
+</script><section class="wrap narrow prose help noprint"><h2>About the age calculator</h2><p>Exam and job notices often set an age limit &#x27;as on&#x27; a fixed date. This calculator gives your exact age on that date so you can check eligibility before you apply.</p><h2>How to use it</h2><ol><li>Enter the date of birth.</li><li>Leave today&#x27;s date, or enter the &#x27;age as on&#x27; date from an exam or job notice.</li><li>Read the age in years, months and days, plus totals and the next birthday.</li></ol><h2>Questions people ask</h2><details><summary>How do I find my age as on a certain date?</summary><p>Enter your date of birth and change &#x27;Age on this date&#x27; to the date in the notice. Exam forms often use a fixed date such as 1 January or 1 August.</p></details><details><summary>How is age calculated in years, months and days?</summary><p>Full years first, then full months, then the remaining days, the same way it is counted for official forms.</p></details><details><summary>What about birthdays on 29 February?</summary><p>In years without 29 February, the next birthday is shown as 1 March.</p></details><details><summary>Is my date of birth stored?</summary><p>No. Nothing is saved or uploaded.</p></details></section><section class="wrap noprint more"><h2>Related tools</h2><ul class="rel"><li><a href="percentage-calculator.html">Percentage calculator</a></li><li><a href="date-calculator.html">Days between dates</a></li></ul><h2>More free tools</h2><p><a href="photo-resizer.html">Photo and signature resizer</a> · <a href="image-to-pdf.html">Image to PDF converter</a> · <a href="image-compressor.html">Image compressor</a> · <a href="invoice-maker.html">Invoice and quotation maker</a> · <a href="tailor-measurement-sheet.html">Tailor measurement sheet</a> · <a href="qr-code-generator.html">QR code generator</a> · <a href="gst-vat-calculator.html">GST and VAT calculator</a> · <a href="emi-calculator.html">Loan and EMI calculator</a> · <a href="salary-calculator.html">Salary and overtime calculator</a> · <a href="delivery-bill-calculator.html">Milk and delivery bill calculator</a> · <a href="sip-calculator.html">SIP and compound interest calculator</a> · <a href="resume-maker.html">Resume maker</a> · <a href="word-counter.html">Word counter</a> · <a href="attendance-calculator.html">Attendance percentage calculator</a> · <a href="maths-worksheets.html">Printable maths worksheets</a> · <a href="fee-receipt-maker.html">Tuition fee receipt maker</a> · <a href="multiplication-chart.html">Multiplication chart</a> · <a href="bp-sugar-log.html">Printable BP and sugar log</a> · <a href="bmi-calculator.html">BMI calculator</a></p></section>
+</main>
+<footer class="foot"><div class="wrap cols">
+<div><p class="fbrand">Vallabhaa Labs</p><p>ABCD</p></div>
+<div><p><a href="mailto:contact@vallabhaalabs.in">contact@vallabhaalabs.in</a></p></div>
+<div><p><a href="../apps.html">Apps</a><br><a href="../tools/index.html">Free tools</a><br><a href="../privacy.html">Privacy policy</a><br><a href="../terms.html">Terms of use</a></p></div>
+<div class="ftools"><p class="fbrand">Popular tools</p><p><a href="../tools/image-to-pdf.html">Image to PDF converter</a><br><a href="../tools/image-compressor.html">Image compressor</a><br><a href="../tools/photo-resizer.html">Photo and signature resizer</a><br><a href="../tools/qr-code-generator.html">QR code generator</a><br><a href="../tools/invoice-maker.html">Invoice and quotation maker</a><br><a href="../tools/resume-maker.html">Resume maker</a><br><a href="../tools/emi-calculator.html">Loan and EMI calculator</a><br><a href="../tools/gst-vat-calculator.html">GST and VAT calculator</a><br><a href="../tools/age-calculator.html">Age calculator</a><br><a href="../tools/percentage-calculator.html">Percentage calculator</a></p></div>
+</div><div class="wrap"><p class="copy">&copy; 2026 Vallabhaa Labs. Made in India.</p></div></footer>
+</body>
+</html>

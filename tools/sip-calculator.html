@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIP &amp; compound interest calculator | Vallabhaa Labs</title>
+<meta name="description" content="Free SIP and compound interest calculator: see how a monthly investment and a lump sum grow, with yearly step-up and a year-by-year table. Any currency.">
+<link rel="canonical" href="https://vallabhaalabs.in/tools/sip-calculator.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="SIP &amp; compound interest calculator | Vallabhaa Labs">
+<meta property="og:description" content="Free SIP and compound interest calculator: see how a monthly investment and a lump sum grow, with yearly step-up and a year-by-year table. Any currency.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vallabhaalabs.in/tools/sip-calculator.html">
+<meta property="og:site_name" content="Vallabhaa Labs">
+<meta property="og:image" content="https://vallabhaalabs.in/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#123c3a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"SIP and compound interest calculator","url":"https://vallabhaalabs.in/tools/sip-calculator.html","description":"Free SIP and compound interest calculator: see how a monthly investment and a lump sum grow, with yearly step-up and a year-by-year table. Any currency.","applicationCategory":"FinanceApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Vallabhaa Labs","url":"https://vallabhaalabs.in/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vallabhaalabs.in/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://vallabhaalabs.in/tools/"},{"@type":"ListItem","position":3,"name":"SIP and compound interest calculator","item":"https://vallabhaalabs.in/tools/sip-calculator.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is SIP return calculated?","acceptedAnswer":{"@type":"Answer","text":"Each monthly amount grows with compound interest until the end. The tool adds the payment at the start of each month and compounds it at your expected return, like most SIP calculators."}},{"@type":"Question","name":"What return should I assume?","acceptedAnswer":{"@type":"Answer","text":"That depends on the investment. Use a conservative figure; past returns do not guarantee future ones."}},{"@type":"Question","name":"What is a step-up SIP?","acceptedAnswer":{"@type":"Answer","text":"Raising your monthly amount by a fixed percent each year, usually as your income grows. Even 10% a year makes a big difference over time."}},{"@type":"Question","name":"Is this only for India?","acceptedAnswer":{"@type":"Answer","text":"No. It works for any monthly investment plan or savings account, in any currency."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#123c3a"/><defs><linearGradient id="vg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d98c14"/><stop offset="1" stop-color="#ffd36b"/></linearGradient></defs><path d="M256 410 C200 400 92 340 70 236 C140 238 214 300 256 410Z" fill="#b8741a"/><path d="M256 410 C312 400 420 340 442 236 C372 238 298 300 256 410Z" fill="#b8741a"/><path d="M256 410 C186 382 122 300 120 168 C182 198 240 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C326 382 390 300 392 168 C330 198 272 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C210 340 212 214 256 146 C300 214 302 340 256 410Z" fill="#fffaf0" stroke="#d7192b" stroke-width="9" stroke-linejoin="round"/><circle cx="256" cy="98" r="22" fill="#fffaf0"/></svg><span>Vallabhaa Labs</span></a>
+<nav aria-label="Main"><a href="../index.html">Home</a><a href="../apps.html">Apps</a><a href="../tools/index.html" aria-current="page">Tools</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+<main id="main">
+<nav class="wrap crumbs noprint" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html">Free tools</a> <span aria-hidden="true">›</span> <span aria-current="page">SIP and compound interest calculator</span></nav>
+<section class="wrap pagehead"><p class="eyebrow">Free tool</p><h1>SIP and compound interest calculator</h1>
+<p class="lead">See how a one-time amount and a monthly investment (SIP) grow with compound interest, with an optional yearly step-up. Any currency.</p><p class="note">Runs fully in your browser. Nothing is uploaded to any server.</p></section>
+<section class="wrap tool">
+<div class="panel">
+<div class="row2e"><label class="field"><span>Currency</span><select id="cur"></select></label><label class="field"><span>Monthly investment</span><input id="mi" type="number" min="0" value="5000" inputmode="numeric"></label></div>
+<div class="row2e"><label class="field"><span>One-time amount at start</span><input id="ls" type="number" min="0" value="0" inputmode="numeric"></label><label class="field"><span>Expected return (% per year)</span><input id="r" type="number" min="0" max="50" step="0.1" value="12" inputmode="decimal"></label></div>
+<div class="row2e"><label class="field"><span>Years</span><input id="y" type="number" min="1" max="60" value="15" inputmode="numeric"></label><label class="field"><span>Increase monthly amount each year by %</span><input id="su" type="number" min="0" max="100" step="1" value="0" inputmode="numeric"></label></div>
+<label class="field"><span>Compounding</span><select id="cf"><option value="12">Monthly</option><option value="4">Quarterly</option><option value="1">Yearly</option><option value="365">Daily</option></select></label>
+</div>
+<div class="panel"><p class="small">Estimated value at the end</p><p id="fv" class="big">–</p>
+<div class="ebar" aria-hidden="true"><i id="bp"></i></div>
+<dl class="sum"><div><dt><span class="dot p"></span>Total invested</dt><dd id="inv">–</dd></div><div><dt><span class="dot i"></span>Estimated gains</dt><dd id="gain">–</dd></div></dl>
+<p class="small">Returns are not guaranteed. Market-linked investments can go down as well as up. Not financial advice.</p></div>
+</section>
+<section class="wrap"><h2>Year-by-year growth</h2><div class="scroll"><table class="sched"><thead><tr><th>Year</th><th>Invested so far</th><th>Value</th></tr></thead><tbody id="tb"></tbody></table></div><aside class="cta noprint"><div><b>EMI Loan Calculator for Android</b><p>Plan loans and part payments alongside your savings, offline.</p></div><span class="btn soon">Android app coming soon</span></aside></section>
+<script>
+{
+
+const CURS=[['INR','₹ Indian rupee'],['USD','$ US dollar'],['EUR','€ Euro'],['GBP','£ British pound'],['AED','AED UAE dirham'],['SAR','SAR Saudi riyal'],['CAD','$ Canadian dollar'],['AUD','$ Australian dollar'],['SGD','$ Singapore dollar'],['MYR','RM Malaysian ringgit'],['IDR','Rp Indonesian rupiah'],['PHP','₱ Philippine peso'],['PKR','Rs Pakistani rupee'],['BDT','৳ Bangladeshi taka'],['LKR','Rs Sri Lankan rupee'],['NPR','Rs Nepalese rupee'],['NGN','₦ Nigerian naira'],['KES','KSh Kenyan shilling'],['ZAR','R South African rand'],['EGP','E£ Egyptian pound'],['BRL','R$ Brazilian real'],['MXN','$ Mexican peso'],['NZD','$ NZ dollar'],['QAR','QAR Qatari riyal'],['KWD','KWD Kuwaiti dinar'],['OMR','OMR Omani rial']];
+const REG={IN:'INR',US:'USD',GB:'GBP',AE:'AED',SA:'SAR',CA:'CAD',AU:'AUD',SG:'SGD',MY:'MYR',ID:'IDR',PH:'PHP',PK:'PKR',BD:'BDT',LK:'LKR',NP:'NPR',NG:'NGN',KE:'KES',ZA:'ZAR',EG:'EGP',BR:'BRL',MX:'MXN',NZ:'NZD',QA:'QAR',KW:'KWD',OM:'OMR',DE:'EUR',FR:'EUR',ES:'EUR',IT:'EUR',NL:'EUR',IE:'EUR',PT:'EUR',BE:'EUR',AT:'EUR',FI:'EUR',GR:'EUR'};
+const LOC=navigator.language||'en-IN';
+function guessCur(){const m=(LOC.split('-')[1]||'').toUpperCase();try{const r=new Intl.Locale(LOC).maximize().region;if(REG[r])return REG[r]}catch(e){}return REG[m]||'INR'}
+function fillCur(sel,val){sel.innerHTML=CURS.map(([c,n])=>`<option value="${c}">${c} · ${n.replace(/^\S+ /,'')}</option>`).join('');sel.value=val||guessCur()}
+function money(n,cur,dec){const d=dec===undefined?(Math.abs(n)>=1e5?0:2):dec;try{return new Intl.NumberFormat(cur==='INR'?'en-IN':LOC,{style:'currency',currency:cur,maximumFractionDigits:d,minimumFractionDigits:d}).format(n)}catch(e){return cur+' '+n.toFixed(d)}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+
+const $=id=>document.getElementById(id);fillCur($('cur'),store('vl-cur'));
+$('cur').addEventListener('change',()=>store('vl-cur',$('cur').value));
+function go(){const c=$('cur').value,m=x=>money(x,c,0),R=(+$('r').value||0)/100,f=+$('cf').value,Y=Math.min(60,Math.max(1,Math.round(+$('y').value||1))),su=(+$('su').value||0)/100;
+ const rm=Math.pow(1+R/f,f/12)-1;let bal=+$('ls').value||0,inv=bal,mi=+$('mi').value||0,rows='';
+ for(let yr=1;yr<=Y;yr++){for(let k=0;k<12;k++){bal=(bal+mi)*(1+rm);inv+=mi}rows+=`<tr><td>${yr}</td><td>${m(inv)}</td><td>${m(bal)}</td></tr>`;mi*=1+su}
+ $('fv').textContent=m(bal);$('inv').textContent=m(inv);$('gain').textContent=m(bal-inv);$('bp').style.width=(bal?inv/bal*100:100).toFixed(1)+'%';$('tb').innerHTML=rows}
+['cur','mi','ls','r','y','su','cf'].forEach(i=>$(i).addEventListener('input',go));go();
+}
+</script><section class="wrap narrow prose help noprint"><h2>About the SIP and compound interest calculator</h2><p>A SIP (systematic investment plan) means investing a fixed amount every month. Thanks to compounding, the returns themselves earn returns, so time matters as much as the amount.</p><h2>How to use it</h2><ol><li>Enter how much you will invest each month, and any one-time amount at the start.</li><li>Enter the yearly return you expect and the number of years.</li><li>Optionally raise the monthly amount every year (step-up).</li><li>Read the estimated value, total invested and gains, year by year.</li></ol><h2>Questions people ask</h2><details><summary>How is SIP return calculated?</summary><p>Each monthly amount grows with compound interest until the end. The tool adds the payment at the start of each month and compounds it at your expected return, like most SIP calculators.</p></details><details><summary>What return should I assume?</summary><p>That depends on the investment. Use a conservative figure; past returns do not guarantee future ones.</p></details><details><summary>What is a step-up SIP?</summary><p>Raising your monthly amount by a fixed percent each year, usually as your income grows. Even 10% a year makes a big difference over time.</p></details><details><summary>Is this only for India?</summary><p>No. It works for any monthly investment plan or savings account, in any currency.</p></details></section><section class="wrap noprint more"><h2>Related tools</h2><ul class="rel"><li><a href="emi-calculator.html">Loan and EMI calculator</a></li><li><a href="salary-calculator.html">Salary and overtime calculator</a></li><li><a href="delivery-bill-calculator.html">Milk and delivery bill calculator</a></li></ul><h2>More free tools</h2><p><a href="photo-resizer.html">Photo and signature resizer</a> · <a href="image-to-pdf.html">Image to PDF converter</a> · <a href="image-compressor.html">Image compressor</a> · <a href="invoice-maker.html">Invoice and quotation maker</a> · <a href="tailor-measurement-sheet.html">Tailor measurement sheet</a> · <a href="qr-code-generator.html">QR code generator</a> · <a href="gst-vat-calculator.html">GST and VAT calculator</a> · <a href="percentage-calculator.html">Percentage calculator</a> · <a href="age-calculator.html">Age calculator</a> · <a href="date-calculator.html">Days between dates</a> · <a href="resume-maker.html">Resume maker</a> · <a href="word-counter.html">Word counter</a> · <a href="attendance-calculator.html">Attendance percentage calculator</a> · <a href="maths-worksheets.html">Printable maths worksheets</a> · <a href="fee-receipt-maker.html">Tuition fee receipt maker</a> · <a href="multiplication-chart.html">Multiplication chart</a> · <a href="bp-sugar-log.html">Printable BP and sugar log</a> · <a href="bmi-calculator.html">BMI calculator</a></p></section>
+</main>
+<footer class="foot"><div class="wrap cols">
+<div><p class="fbrand">Vallabhaa Labs</p><p>ABCD</p></div>
+<div><p><a href="mailto:contact@vallabhaalabs.in">contact@vallabhaalabs.in</a></p></div>
+<div><p><a href="../apps.html">Apps</a><br><a href="../tools/index.html">Free tools</a><br><a href="../privacy.html">Privacy policy</a><br><a href="../terms.html">Terms of use</a></p></div>
+<div class="ftools"><p class="fbrand">Popular tools</p><p><a href="../tools/image-to-pdf.html">Image to PDF converter</a><br><a href="../tools/image-compressor.html">Image compressor</a><br><a href="../tools/photo-resizer.html">Photo and signature resizer</a><br><a href="../tools/qr-code-generator.html">QR code generator</a><br><a href="../tools/invoice-maker.html">Invoice and quotation maker</a><br><a href="../tools/resume-maker.html">Resume maker</a><br><a href="../tools/emi-calculator.html">Loan and EMI calculator</a><br><a href="../tools/gst-vat-calculator.html">GST and VAT calculator</a><br><a href="../tools/age-calculator.html">Age calculator</a><br><a href="../tools/percentage-calculator.html">Percentage calculator</a></p></div>
+</div><div class="wrap"><p class="copy">&copy; 2026 Vallabhaa Labs. Made in India.</p></div></footer>
+</body>
+</html>

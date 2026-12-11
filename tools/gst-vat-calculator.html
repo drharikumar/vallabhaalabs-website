@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GST &amp; VAT calculator: add or remove tax | Vallabhaa Labs</title>
+<meta name="description" content="Free GST and VAT calculator: add tax to a price or remove it from a tax-inclusive amount. India GST 5%, 18%, 40% with CGST/SGST, UK VAT, UAE, Australia and more.">
+<link rel="canonical" href="https://vallabhaalabs.in/tools/gst-vat-calculator.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="GST &amp; VAT calculator: add or remove tax | Vallabhaa Labs">
+<meta property="og:description" content="Free GST and VAT calculator: add tax to a price or remove it from a tax-inclusive amount. India GST 5%, 18%, 40% with CGST/SGST, UK VAT, UAE, Australia and more.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vallabhaalabs.in/tools/gst-vat-calculator.html">
+<meta property="og:site_name" content="Vallabhaa Labs">
+<meta property="og:image" content="https://vallabhaalabs.in/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#123c3a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"GST and VAT calculator","url":"https://vallabhaalabs.in/tools/gst-vat-calculator.html","description":"Free GST and VAT calculator: add tax to a price or remove it from a tax-inclusive amount. India GST 5%, 18%, 40% with CGST/SGST, UK VAT, UAE, Australia and more.","applicationCategory":"FinanceApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Vallabhaa Labs","url":"https://vallabhaalabs.in/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vallabhaalabs.in/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://vallabhaalabs.in/tools/"},{"@type":"ListItem","position":3,"name":"GST and VAT calculator","item":"https://vallabhaalabs.in/tools/gst-vat-calculator.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate GST on an amount?","acceptedAnswer":{"@type":"Answer","text":"Multiply the amount by the rate. For 18% GST on 1,000, the tax is 180 and the total is 1,180."}},{"@type":"Question","name":"How do I remove GST from an inclusive price?","acceptedAnswer":{"@type":"Answer","text":"Divide by 1 plus the rate. For 1,180 including 18% GST: 1,180 ÷ 1.18 = 1,000 before tax, and the GST is 180."}},{"@type":"Question","name":"What are CGST, SGST and IGST?","acceptedAnswer":{"@type":"Answer","text":"In India, a sale within one state splits GST equally into central (CGST) and state (SGST) tax. A sale to another state charges the full rate as IGST."}},{"@type":"Question","name":"What are the current India GST rates?","acceptedAnswer":{"@type":"Answer","text":"Since 22 September 2025 the main slabs are 5% and 18%, with 40% for luxury and sin goods, plus special rates such as 3% for gold. Check the official rate for your item."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#123c3a"/><defs><linearGradient id="vg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d98c14"/><stop offset="1" stop-color="#ffd36b"/></linearGradient></defs><path d="M256 410 C200 400 92 340 70 236 C140 238 214 300 256 410Z" fill="#b8741a"/><path d="M256 410 C312 400 420 340 442 236 C372 238 298 300 256 410Z" fill="#b8741a"/><path d="M256 410 C186 382 122 300 120 168 C182 198 240 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C326 382 390 300 392 168 C330 198 272 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C210 340 212 214 256 146 C300 214 302 340 256 410Z" fill="#fffaf0" stroke="#d7192b" stroke-width="9" stroke-linejoin="round"/><circle cx="256" cy="98" r="22" fill="#fffaf0"/></svg><span>Vallabhaa Labs</span></a>
+<nav aria-label="Main"><a href="../index.html">Home</a><a href="../apps.html">Apps</a><a href="../tools/index.html" aria-current="page">Tools</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+<main id="main">
+<nav class="wrap crumbs noprint" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html">Free tools</a> <span aria-hidden="true">›</span> <span aria-current="page">GST and VAT calculator</span></nav>
+<section class="wrap pagehead"><p class="eyebrow">Free tool</p><h1>GST and VAT calculator</h1>
+<p class="lead">Add tax to a price or take it out of a tax-inclusive price, at any GST, VAT or sales tax rate. Shows CGST and SGST for India.</p><p class="note">Runs fully in your browser. Nothing is uploaded to any server.</p></section>
+<section class="wrap tool">
+<div class="panel">
+<div class="row2e"><label class="field"><span>Currency</span><select id="cur"></select></label><label class="field"><span>Amount</span><input id="amt" type="number" min="0" step="any" value="1000" inputmode="decimal"></label></div>
+<label class="field"><span>Tax rate</span><select id="preset">
+<optgroup label="India GST"><option value="5">India GST 5%</option><option value="18" selected>India GST 18%</option><option value="40">India GST 40%</option><option value="3">India GST 3% (gold, silver)</option><option value="0.25">India GST 0.25%</option></optgroup>
+<optgroup label="VAT and GST elsewhere"><option value="20">UK VAT 20%</option><option value="5">UAE VAT 5%</option><option value="15">Saudi Arabia VAT 15%</option><option value="10">Australia GST 10%</option><option value="15">New Zealand GST 15%</option><option value="5">Canada GST 5%</option><option value="13">Canada HST 13% (Ontario)</option><option value="9">Singapore GST 9%</option><option value="15">South Africa VAT 15%</option><option value="16">Kenya VAT 16%</option><option value="7.5">Nigeria VAT 7.5%</option><option value="12">Philippines VAT 12%</option><option value="18">Pakistan sales tax 18%</option><option value="19">Germany VAT 19%</option><option value="20">France VAT 20%</option><option value="21">Spain / Netherlands VAT 21%</option><option value="22">Italy VAT 22%</option><option value="23">Ireland VAT 23%</option><option value="16">Mexico IVA 16%</option></optgroup>
+<option value="custom">Other rate</option></select></label>
+<div class="row2e"><label class="field"><span>Rate %</span><input id="rate" type="number" min="0" max="100" step="any" value="18" inputmode="decimal"></label>
+<label class="field"><span>The amount</span><select id="mode"><option value="add">Does not include tax (add tax)</option><option value="rem">Already includes tax (remove tax)</option></select></label></div>
+<p class="small">Rates shown are standard rates as of December 2026. Many goods and services have reduced rates; check the official rate for your item.</p>
+</div>
+<div class="panel"><p class="small">Total including tax</p><p id="gross" class="big">–</p>
+<dl class="sum"><div><dt>Amount before tax</dt><dd id="net">–</dd></div><div><dt>Tax</dt><dd id="tax">–</dd></div><div id="gstrow"><dt>CGST + SGST (same state)</dt><dd id="split">–</dd></div><div id="igstrow"><dt>IGST (other state)</dt><dd id="igst">–</dd></div></dl></div>
+</section>
+<section class="wrap"><aside class="cta noprint"><div><b>Quote & Invoice Maker for Android</b><p>Tax worked out on every line of your quotes and invoices automatically.</p></div><span class="btn soon">Android app coming soon</span></aside></section>
+<script>
+{
+
+const CURS=[['INR','₹ Indian rupee'],['USD','$ US dollar'],['EUR','€ Euro'],['GBP','£ British pound'],['AED','AED UAE dirham'],['SAR','SAR Saudi riyal'],['CAD','$ Canadian dollar'],['AUD','$ Australian dollar'],['SGD','$ Singapore dollar'],['MYR','RM Malaysian ringgit'],['IDR','Rp Indonesian rupiah'],['PHP','₱ Philippine peso'],['PKR','Rs Pakistani rupee'],['BDT','৳ Bangladeshi taka'],['LKR','Rs Sri Lankan rupee'],['NPR','Rs Nepalese rupee'],['NGN','₦ Nigerian naira'],['KES','KSh Kenyan shilling'],['ZAR','R South African rand'],['EGP','E£ Egyptian pound'],['BRL','R$ Brazilian real'],['MXN','$ Mexican peso'],['NZD','$ NZ dollar'],['QAR','QAR Qatari riyal'],['KWD','KWD Kuwaiti dinar'],['OMR','OMR Omani rial']];
+const REG={IN:'INR',US:'USD',GB:'GBP',AE:'AED',SA:'SAR',CA:'CAD',AU:'AUD',SG:'SGD',MY:'MYR',ID:'IDR',PH:'PHP',PK:'PKR',BD:'BDT',LK:'LKR',NP:'NPR',NG:'NGN',KE:'KES',ZA:'ZAR',EG:'EGP',BR:'BRL',MX:'MXN',NZ:'NZD',QA:'QAR',KW:'KWD',OM:'OMR',DE:'EUR',FR:'EUR',ES:'EUR',IT:'EUR',NL:'EUR',IE:'EUR',PT:'EUR',BE:'EUR',AT:'EUR',FI:'EUR',GR:'EUR'};
+const LOC=navigator.language||'en-IN';
+function guessCur(){const m=(LOC.split('-')[1]||'').toUpperCase();try{const r=new Intl.Locale(LOC).maximize().region;if(REG[r])return REG[r]}catch(e){}return REG[m]||'INR'}
+function fillCur(sel,val){sel.innerHTML=CURS.map(([c,n])=>`<option value="${c}">${c} · ${n.replace(/^\S+ /,'')}</option>`).join('');sel.value=val||guessCur()}
+function money(n,cur,dec){const d=dec===undefined?(Math.abs(n)>=1e5?0:2):dec;try{return new Intl.NumberFormat(cur==='INR'?'en-IN':LOC,{style:'currency',currency:cur,maximumFractionDigits:d,minimumFractionDigits:d}).format(n)}catch(e){return cur+' '+n.toFixed(d)}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+
+const $=id=>document.getElementById(id);fillCur($('cur'),store('vl-cur'));
+$('preset').onchange=()=>{if($('preset').value!=='custom')$('rate').value=$('preset').value;go()};
+$('rate').addEventListener('input',()=>{$('preset').value='custom';go()});
+$('cur').addEventListener('change',()=>store('vl-cur',$('cur').value));
+function go(){const c=$('cur').value,m=x=>money(x,c,2),a=+$('amt').value||0,r=(+$('rate').value||0)/100;
+ let net,tax;if($('mode').value==='add'){net=a;tax=a*r}else{net=a/(1+r);tax=a-net}
+ $('gross').textContent=m(net+tax);$('net').textContent=m(net);$('tax').textContent=m(tax)+' ('+(r*100).toLocaleString()+'%)';
+ const ind=c==='INR';$('gstrow').hidden=$('igstrow').hidden=!ind;$('split').textContent=m(tax/2)+' + '+m(tax/2);$('igst').textContent=m(tax)}
+['cur','amt','mode'].forEach(i=>$(i).addEventListener('input',go));go();
+}
+</script><section class="wrap narrow prose help noprint"><h2>About the GST and VAT calculator</h2><p>GST and VAT are taxes added to the price of goods and services. Prices are either shown before tax (tax-exclusive) or with tax included; this calculator works both ways.</p><h2>How to use it</h2><ol><li>Enter the amount and choose your currency.</li><li>Pick your country&#x27;s rate or type any rate.</li><li>Choose whether the amount already includes tax.</li><li>Read the price before tax, the tax and the total.</li></ol><h2>Questions people ask</h2><details><summary>How do I calculate GST on an amount?</summary><p>Multiply the amount by the rate. For 18% GST on 1,000, the tax is 180 and the total is 1,180.</p></details><details><summary>How do I remove GST from an inclusive price?</summary><p>Divide by 1 plus the rate. For 1,180 including 18% GST: 1,180 ÷ 1.18 = 1,000 before tax, and the GST is 180.</p></details><details><summary>What are CGST, SGST and IGST?</summary><p>In India, a sale within one state splits GST equally into central (CGST) and state (SGST) tax. A sale to another state charges the full rate as IGST.</p></details><details><summary>What are the current India GST rates?</summary><p>Since 22 September 2025 the main slabs are 5% and 18%, with 40% for luxury and sin goods, plus special rates such as 3% for gold. Check the official rate for your item.</p></details></section><section class="wrap noprint more"><h2>Related tools</h2><ul class="rel"><li><a href="invoice-maker.html">Invoice and quotation maker</a></li><li><a href="tailor-measurement-sheet.html">Tailor measurement sheet</a></li><li><a href="qr-code-generator.html">QR code generator</a></li></ul><h2>More free tools</h2><p><a href="photo-resizer.html">Photo and signature resizer</a> · <a href="image-to-pdf.html">Image to PDF converter</a> · <a href="image-compressor.html">Image compressor</a> · <a href="emi-calculator.html">Loan and EMI calculator</a> · <a href="salary-calculator.html">Salary and overtime calculator</a> · <a href="delivery-bill-calculator.html">Milk and delivery bill calculator</a> · <a href="sip-calculator.html">SIP and compound interest calculator</a> · <a href="percentage-calculator.html">Percentage calculator</a> · <a href="age-calculator.html">Age calculator</a> · <a href="date-calculator.html">Days between dates</a> · <a href="resume-maker.html">Resume maker</a> · <a href="word-counter.html">Word counter</a> · <a href="attendance-calculator.html">Attendance percentage calculator</a> · <a href="maths-worksheets.html">Printable maths worksheets</a> · <a href="fee-receipt-maker.html">Tuition fee receipt maker</a> · <a href="multiplication-chart.html">Multiplication chart</a> · <a href="bp-sugar-log.html">Printable BP and sugar log</a> · <a href="bmi-calculator.html">BMI calculator</a></p></section>
+</main>
+<footer class="foot"><div class="wrap cols">
+<div><p class="fbrand">Vallabhaa Labs</p><p>ABCD</p></div>
+<div><p><a href="mailto:contact@vallabhaalabs.in">contact@vallabhaalabs.in</a></p></div>
+<div><p><a href="../apps.html">Apps</a><br><a href="../tools/index.html">Free tools</a><br><a href="../privacy.html">Privacy policy</a><br><a href="../terms.html">Terms of use</a></p></div>
+<div class="ftools"><p class="fbrand">Popular tools</p><p><a href="../tools/image-to-pdf.html">Image to PDF converter</a><br><a href="../tools/image-compressor.html">Image compressor</a><br><a href="../tools/photo-resizer.html">Photo and signature resizer</a><br><a href="../tools/qr-code-generator.html">QR code generator</a><br><a href="../tools/invoice-maker.html">Invoice and quotation maker</a><br><a href="../tools/resume-maker.html">Resume maker</a><br><a href="../tools/emi-calculator.html">Loan and EMI calculator</a><br><a href="../tools/gst-vat-calculator.html">GST and VAT calculator</a><br><a href="../tools/age-calculator.html">Age calculator</a><br><a href="../tools/percentage-calculator.html">Percentage calculator</a></p></div>
+</div><div class="wrap"><p class="copy">&copy; 2026 Vallabhaa Labs. Made in India.</p></div></footer>
+</body>
+</html>

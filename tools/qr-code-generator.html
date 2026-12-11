@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free QR code generator: link, Wi-Fi, UPI, WhatsApp | Vallabhaa Labs</title>
+<meta name="description" content="Free QR code generator for links, text, Wi-Fi, WhatsApp, phone, email and UPI payments. Download PNG or SVG. No sign-up, codes never expire.">
+<link rel="canonical" href="https://vallabhaalabs.in/tools/qr-code-generator.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Free QR code generator: link, Wi-Fi, UPI, WhatsApp | Vallabhaa Labs">
+<meta property="og:description" content="Free QR code generator for links, text, Wi-Fi, WhatsApp, phone, email and UPI payments. Download PNG or SVG. No sign-up, codes never expire.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vallabhaalabs.in/tools/qr-code-generator.html">
+<meta property="og:site_name" content="Vallabhaa Labs">
+<meta property="og:image" content="https://vallabhaalabs.in/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#123c3a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"QR code generator","url":"https://vallabhaalabs.in/tools/qr-code-generator.html","description":"Free QR code generator for links, text, Wi-Fi, WhatsApp, phone, email and UPI payments. Download PNG or SVG. No sign-up, codes never expire.","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Vallabhaa Labs","url":"https://vallabhaalabs.in/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vallabhaalabs.in/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://vallabhaalabs.in/tools/"},{"@type":"ListItem","position":3,"name":"QR code generator","item":"https://vallabhaalabs.in/tools/qr-code-generator.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do these QR codes expire?","acceptedAnswer":{"@type":"Answer","text":"No. The information is stored inside the code itself, not on a server, so it works forever."}},{"@type":"Question","name":"How do I make a UPI payment QR code?","acceptedAnswer":{"@type":"Answer","text":"Choose 'UPI payment', enter your UPI ID and name, and optionally a fixed amount. Any UPI app such as Google Pay, PhonePe or Paytm can scan it."}},{"@type":"Question","name":"Can I use the QR code on printed material?","acceptedAnswer":{"@type":"Answer","text":"Yes. Download the SVG for sharp printing at any size, and test a printed sample with your phone first."}},{"@type":"Question","name":"Is any of my information stored?","acceptedAnswer":{"@type":"Answer","text":"No. The code is made in your browser and nothing is uploaded."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#123c3a"/><defs><linearGradient id="vg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d98c14"/><stop offset="1" stop-color="#ffd36b"/></linearGradient></defs><path d="M256 410 C200 400 92 340 70 236 C140 238 214 300 256 410Z" fill="#b8741a"/><path d="M256 410 C312 400 420 340 442 236 C372 238 298 300 256 410Z" fill="#b8741a"/><path d="M256 410 C186 382 122 300 120 168 C182 198 240 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C326 382 390 300 392 168 C330 198 272 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C210 340 212 214 256 146 C300 214 302 340 256 410Z" fill="#fffaf0" stroke="#d7192b" stroke-width="9" stroke-linejoin="round"/><circle cx="256" cy="98" r="22" fill="#fffaf0"/></svg><span>Vallabhaa Labs</span></a>
+<nav aria-label="Main"><a href="../index.html">Home</a><a href="../apps.html">Apps</a><a href="../tools/index.html" aria-current="page">Tools</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+<main id="main">
+<nav class="wrap crumbs noprint" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html">Free tools</a> <span aria-hidden="true">›</span> <span aria-current="page">QR code generator</span></nav>
+<section class="wrap pagehead"><p class="eyebrow">Free tool</p><h1>QR code generator (with UPI payment QR)</h1>
+<p class="lead">Make a QR code for a website, text, Wi-Fi, WhatsApp, phone, email or a UPI payment. Download as PNG or SVG. Free, no sign-up, and the codes never expire.</p><p class="note">Runs fully in your browser. Nothing is uploaded to any server.</p></section>
+<section class="wrap tool">
+<div class="panel">
+<label class="field"><span>QR code for</span><select id="type"><option value="url">Website link</option><option value="text">Plain text</option><option value="wifi">Wi-Fi network</option><option value="upi">UPI payment (India)</option><option value="wa">WhatsApp chat</option><option value="tel">Phone call</option><option value="email">Email</option></select></label>
+<div id="f-url"><label class="field"><span>Link</span><input id="url" type="text" value="https://vallabhaalabs.in/tools/" inputmode="url"></label></div>
+<div id="f-text" hidden><label class="field"><span>Text</span><textarea id="text" rows="3">Hello!</textarea></label></div>
+<div id="f-wifi" hidden><div class="row2e"><label class="field"><span>Network name (SSID)</span><input id="ssid" type="text"></label><label class="field"><span>Password</span><input id="wpw" type="text"></label></div><label class="field"><span>Security</span><select id="wsec"><option value="WPA">WPA / WPA2 / WPA3</option><option value="WEP">WEP</option><option value="nopass">No password</option></select></label></div>
+<div id="f-upi" hidden><div class="row2e"><label class="field"><span>UPI ID</span><input id="vpa" type="text" placeholder="name@bank"></label><label class="field"><span>Payee name</span><input id="pn" type="text"></label></div><div class="row2e"><label class="field"><span>Amount in ₹ (optional)</span><input id="am" type="number" min="0" step="0.01"></label><label class="field"><span>Note (optional)</span><input id="tn" type="text"></label></div></div>
+<div id="f-wa" hidden><div class="row2e"><label class="field"><span>Phone with country code</span><input id="wan" type="text" placeholder="+91 98xxxxxxxx" inputmode="tel"></label><label class="field"><span>First message (optional)</span><input id="wam" type="text"></label></div></div>
+<div id="f-tel" hidden><label class="field"><span>Phone number</span><input id="tel" type="text" placeholder="+1 555 123 4567" inputmode="tel"></label></div>
+<div id="f-email" hidden><div class="row2e"><label class="field"><span>Email address</span><input id="em" type="email"></label><label class="field"><span>Subject (optional)</span><input id="es" type="text"></label></div></div>
+<div class="row3"><label class="field"><span>Colour</span><input id="fg" type="color" value="#123c3a"></label><label class="field"><span>Background</span><input id="bg" type="color" value="#ffffff"></label><label class="field"><span>Error correction</span><select id="ec"><option value="L">Low</option><option value="M" selected>Medium</option><option value="Q">High</option><option value="H">Highest</option></select></label></div>
+<p class="small">Use a dark colour on a light background so every phone can scan it. Test the code with your phone before printing.</p>
+</div>
+<div class="panel center"><canvas id="cv" class="frame" width="320" height="320" aria-label="QR code preview"></canvas><p id="info" class="result"></p>
+<p><a id="png" class="btn" download="qr-code.png" href="#">Download PNG</a> <a id="svg" class="btn ghostdark" download="qr-code.svg" href="#">Download SVG</a></p></div>
+</section>
+<section class="wrap"><aside class="cta noprint"><div><b>Quote & Invoice Maker for Android</b><p>Put your payment details on every invoice and share neat PDFs with clients.</p></div><span class="btn soon">Android app coming soon</span></aside></section>
+<script src="qrcode.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];let su=null,pu=null;
+const T=['url','text','wifi','upi','wa','tel','email'];
+$('type').onchange=()=>{T.forEach(t=>$('f-'+t).hidden=t!==$('type').value);go()};
+const wesc=s=>s.replace(/([\\;,:"])/g,'\\$1');
+function data(){const t=$('type').value,v=i=>$(i).value.trim();
+ if(t==='url'){let u=v('url');if(u&&!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;return u}
+ if(t==='text')return $('text').value;
+ if(t==='wifi')return v('ssid')?`WIFI:T:${$('wsec').value};S:${wesc(v('ssid'))};${$('wsec').value==='nopass'?'':'P:'+wesc($('wpw').value)+';'};`:'';
+ if(t==='upi'){if(!v('vpa'))return '';let s='upi://pay?pa='+encodeURIComponent(v('vpa'))+'&pn='+encodeURIComponent(v('pn')||v('vpa'));if(+v('am')>0)s+='&am='+(+v('am')).toFixed(2);if(v('tn'))s+='&tn='+encodeURIComponent(v('tn'));return s+'&cu=INR'}
+ if(t==='wa'){const n=v('wan').replace(/\D/g,'');return n?'https://wa.me/'+n+(v('wam')?'?text='+encodeURIComponent(v('wam')):''):''}
+ if(t==='tel')return v('tel')?'tel:'+v('tel').replace(/[^\d+]/g,''):'';
+ if(t==='email')return v('em')?'mailto:'+v('em')+(v('es')?'?subject='+encodeURIComponent(v('es')):''):''}
+function go(){const d=data(),cv=$('cv'),x=cv.getContext('2d'),fg=$('fg').value,bg=$('bg').value;
+ if(!d){x.fillStyle='#f3f0ea';x.fillRect(0,0,cv.width,cv.height);$('info').textContent='Fill in the details to make your code.';return}
+ let q;try{q=qrcode(0,$('ec').value);q.addData(d);q.make()}catch(e){$('info').innerHTML='<span class="bad">Too much text for one QR code. Shorten it.</span>';return}
+ const n=q.getModuleCount(),qz=4,sc=Math.max(4,Math.floor(1024/(n+2*qz))),size=(n+2*qz)*sc;
+ const big=document.createElement('canvas');big.width=big.height=size;const b=big.getContext('2d');b.fillStyle=bg;b.fillRect(0,0,size,size);b.fillStyle=fg;
+ let path='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c)){b.fillRect((c+qz)*sc,(r+qz)*sc,sc,sc);path+=`M${c+qz} ${r+qz}h1v1h-1z`}
+ x.imageSmoothingEnabled=false;x.clearRect(0,0,cv.width,cv.height);x.drawImage(big,0,0,cv.width,cv.height);
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n+2*qz} ${n+2*qz}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="${bg}"/><path fill="${fg}" d="${path}"/></svg>`;
+ if(su)URL.revokeObjectURL(su);su=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));$('svg').href=su;
+ big.toBlob(bl=>{if(pu)URL.revokeObjectURL(pu);pu=URL.createObjectURL(bl);$('png').href=pu},'image/png');
+ $('info').textContent=size+' × '+size+' px PNG, or SVG for print at any size.'}
+document.querySelectorAll('.tool input,.tool textarea,.tool select').forEach(i=>i.addEventListener('input',go));go();
+}
+</script><section class="wrap narrow prose help noprint"><h2>About the QR code generator</h2><p>A QR code stores a link or short text that a phone camera reads instantly. Shops use UPI QR codes for payments, and businesses print them on cards, menus and posters.</p><h2>How to use it</h2><ol><li>Choose what the code is for: a link, Wi-Fi, UPI payment, WhatsApp and so on.</li><li>Fill in the details. The code updates as you type.</li><li>Change the colours if you like, keeping a dark code on a light background.</li><li>Download PNG for screens and WhatsApp, or SVG for printing, and test it with your phone.</li></ol><h2>Questions people ask</h2><details><summary>Do these QR codes expire?</summary><p>No. The information is stored inside the code itself, not on a server, so it works forever.</p></details><details><summary>How do I make a UPI payment QR code?</summary><p>Choose &#x27;UPI payment&#x27;, enter your UPI ID and name, and optionally a fixed amount. Any UPI app such as Google Pay, PhonePe or Paytm can scan it.</p></details><details><summary>Can I use the QR code on printed material?</summary><p>Yes. Download the SVG for sharp printing at any size, and test a printed sample with your phone first.</p></details><details><summary>Is any of my information stored?</summary><p>No. The code is made in your browser and nothing is uploaded.</p></details></section><section class="wrap noprint more"><h2>Related tools</h2><ul class="rel"><li><a href="invoice-maker.html">Invoice and quotation maker</a></li><li><a href="tailor-measurement-sheet.html">Tailor measurement sheet</a></li><li><a href="gst-vat-calculator.html">GST and VAT calculator</a></li></ul><h2>More free tools</h2><p><a href="photo-resizer.html">Photo and signature resizer</a> · <a href="image-to-pdf.html">Image to PDF converter</a> · <a href="image-compressor.html">Image compressor</a> · <a href="emi-calculator.html">Loan and EMI calculator</a> · <a href="salary-calculator.html">Salary and overtime calculator</a> · <a href="delivery-bill-calculator.html">Milk and delivery bill calculator</a> · <a href="sip-calculator.html">SIP and compound interest calculator</a> · <a href="percentage-calculator.html">Percentage calculator</a> · <a href="age-calculator.html">Age calculator</a> · <a href="date-calculator.html">Days between dates</a> · <a href="resume-maker.html">Resume maker</a> · <a href="word-counter.html">Word counter</a> · <a href="attendance-calculator.html">Attendance percentage calculator</a> · <a href="maths-worksheets.html">Printable maths worksheets</a> · <a href="fee-receipt-maker.html">Tuition fee receipt maker</a> · <a href="multiplication-chart.html">Multiplication chart</a> · <a href="bp-sugar-log.html">Printable BP and sugar log</a> · <a href="bmi-calculator.html">BMI calculator</a></p></section>
+</main>
+<footer class="foot"><div class="wrap cols">
+<div><p class="fbrand">Vallabhaa Labs</p><p>ABCD</p></div>
+<div><p><a href="mailto:contact@vallabhaalabs.in">contact@vallabhaalabs.in</a></p></div>
+<div><p><a href="../apps.html">Apps</a><br><a href="../tools/index.html">Free tools</a><br><a href="../privacy.html">Privacy policy</a><br><a href="../terms.html">Terms of use</a></p></div>
+<div class="ftools"><p class="fbrand">Popular tools</p><p><a href="../tools/image-to-pdf.html">Image to PDF converter</a><br><a href="../tools/image-compressor.html">Image compressor</a><br><a href="../tools/photo-resizer.html">Photo and signature resizer</a><br><a href="../tools/qr-code-generator.html">QR code generator</a><br><a href="../tools/invoice-maker.html">Invoice and quotation maker</a><br><a href="../tools/resume-maker.html">Resume maker</a><br><a href="../tools/emi-calculator.html">Loan and EMI calculator</a><br><a href="../tools/gst-vat-calculator.html">GST and VAT calculator</a><br><a href="../tools/age-calculator.html">Age calculator</a><br><a href="../tools/percentage-calculator.html">Percentage calculator</a></p></div>
+</div><div class="wrap"><p class="copy">&copy; 2026 Vallabhaa Labs. Made in India.</p></div></footer>
+</body>
+</html>

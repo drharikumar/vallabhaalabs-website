@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word counter &amp; character counter | Vallabhaa Labs</title>
+<meta name="description" content="Free word counter and character counter: count words, characters, sentences and paragraphs, reading time, and limits for posts and essays.">
+<link rel="canonical" href="https://vallabhaalabs.in/tools/word-counter.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Word counter &amp; character counter | Vallabhaa Labs">
+<meta property="og:description" content="Free word counter and character counter: count words, characters, sentences and paragraphs, reading time, and limits for posts and essays.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vallabhaalabs.in/tools/word-counter.html">
+<meta property="og:site_name" content="Vallabhaa Labs">
+<meta property="og:image" content="https://vallabhaalabs.in/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#123c3a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Word counter","url":"https://vallabhaalabs.in/tools/word-counter.html","description":"Free word counter and character counter: count words, characters, sentences and paragraphs, reading time, and limits for posts and essays.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Vallabhaa Labs","url":"https://vallabhaalabs.in/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vallabhaalabs.in/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://vallabhaalabs.in/tools/"},{"@type":"ListItem","position":3,"name":"Word counter","item":"https://vallabhaalabs.in/tools/word-counter.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my text saved or uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Counting happens in your browser, and the text disappears when you close the page."}},{"@type":"Question","name":"How is reading time worked out?","acceptedAnswer":{"@type":"Answer","text":"At about 238 words a minute, a typical silent reading speed for adults. Speaking time uses about 150 words a minute."}},{"@type":"Question","name":"Does it count words in other languages?","acceptedAnswer":{"@type":"Answer","text":"Yes. It counts words in any language that uses spaces between words, including Hindi, Spanish, French and Arabic."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#123c3a"/><defs><linearGradient id="vg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d98c14"/><stop offset="1" stop-color="#ffd36b"/></linearGradient></defs><path d="M256 410 C200 400 92 340 70 236 C140 238 214 300 256 410Z" fill="#b8741a"/><path d="M256 410 C312 400 420 340 442 236 C372 238 298 300 256 410Z" fill="#b8741a"/><path d="M256 410 C186 382 122 300 120 168 C182 198 240 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C326 382 390 300 392 168 C330 198 272 272 256 410Z" fill="url(#vg)"/><path d="M256 410 C210 340 212 214 256 146 C300 214 302 340 256 410Z" fill="#fffaf0" stroke="#d7192b" stroke-width="9" stroke-linejoin="round"/><circle cx="256" cy="98" r="22" fill="#fffaf0"/></svg><span>Vallabhaa Labs</span></a>
+<nav aria-label="Main"><a href="../index.html">Home</a><a href="../apps.html">Apps</a><a href="../tools/index.html" aria-current="page">Tools</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+<main id="main">
+<nav class="wrap crumbs noprint" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html">Free tools</a> <span aria-hidden="true">›</span> <span aria-current="page">Word counter</span></nav>
+<section class="wrap pagehead"><p class="eyebrow">Free tool</p><h1>Word counter and character counter</h1>
+<p class="lead">Paste or type your text to count words, characters, sentences and paragraphs, see reading time, and check limits for posts, essays and meta descriptions.</p><p class="note">Runs fully in your browser. Nothing is uploaded to any server.</p></section>
+<section class="wrap tool wide">
+<div class="panel"><label class="field"><span>Your text</span><textarea id="t" rows="14" placeholder="Start typing or paste your text here"></textarea></label><p><button id="clr" class="btn ghostdark small2" type="button">Clear</button></p></div>
+<div class="panel"><dl class="sum"><div><dt>Words</dt><dd id="w" class="big">0</dd></div><div><dt>Characters</dt><dd id="c">0</dd></div><div><dt>Characters without spaces</dt><dd id="cn">0</dd></div><div><dt>Sentences</dt><dd id="s">0</dd></div><div><dt>Paragraphs</dt><dd id="p">0</dd></div><div><dt>Reading time</dt><dd id="rt">0 min</dd></div><div><dt>Speaking time</dt><dd id="st">0 min</dd></div></dl>
+<h2 class="h3">Limits</h2><ul id="lim" class="limits"></ul>
+<h2 class="h3">Most used words</h2><p id="kw" class="small">–</p></div>
+</section>
+<section class="wrap"><aside class="cta noprint"><div><b>Resume Maker for Android</b><p>Write and update your resume on your phone and share it straight to job apps.</p></div><span class="btn soon">Android app coming soon</span></aside></section>
+<script>
+{
+const $=id=>document.getElementById(id);
+const LIM=[['X (Twitter) post',280,'c'],['SMS message',160,'c'],['Search result description',160,'c'],['Page title for search',60,'c'],['Instagram caption',2200,'c'],['LinkedIn post',3000,'c'],['YouTube title',100,'c'],['250-word essay',250,'w'],['500-word essay',500,'w']];
+const STOP=new Set('the a an and or but of to in on at for with is are was were be been it this that as by from you your i we our they he she his her them not have has had do does did will would can could so if then than there their what which who how all any about into over also just more most very up out no yes my me us its'.split(' '));
+const time=w=>{const m=w/238;return m<1?Math.max(0,Math.round(m*60))+' sec':Math.round(m)+' min'};
+function go(){const t=$('t').value,words=(t.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu)||[]);const w=words.length,c=[...t].length;
+ $('w').textContent=w.toLocaleString();$('c').textContent=c.toLocaleString();$('cn').textContent=[...t.replace(/\s/g,'')].length.toLocaleString();
+ $('s').textContent=(t.match(/[^.!?。！？]+[.!?。！？]+/g)||[]).length+(t.trim()&&!/[.!?。！？]\s*$/.test(t)?1:0);$('p').textContent=t.split(/\n\s*\n/).filter(x=>x.trim()).length;
+ $('rt').textContent=time(w);$('st').textContent=(w/150<1?Math.round(w/150*60)+' sec':Math.round(w/150)+' min');
+ $('lim').innerHTML=LIM.map(([n,max,k])=>{const v=k==='c'?c:w,pc=Math.min(100,v/max*100);return `<li><span>${n}</span><span class="${v>max?'bad':''}">${v.toLocaleString()} / ${max.toLocaleString()} ${k==='c'?'chars':'words'}</span><i style="width:${pc}%"></i></li>`}).join('');
+ const f={};words.forEach(x=>{x=x.toLowerCase();if(x.length>2&&!STOP.has(x))f[x]=(f[x]||0)+1});
+ const top=Object.entries(f).sort((a,b)=>b[1]-a[1]).slice(0,10);$('kw').textContent=top.length?top.map(([k,v])=>`${k} (${v})`).join(', '):'–'}
+$('t').addEventListener('input',go);$('clr').onclick=()=>{$('t').value='';go()};go();
+}
+</script><section class="wrap narrow prose help noprint"><h2>About the word counter</h2><p>Essays, job applications, social posts and search snippets all have word or character limits. Paste your text to check it fits before you submit.</p><h2>How to use it</h2><ol><li>Paste or type your text in the box.</li><li>Word, character and sentence counts update as you type.</li><li>Check the limits list for posts, titles and essays.</li></ol><h2>Questions people ask</h2><details><summary>Is my text saved or uploaded?</summary><p>No. Counting happens in your browser, and the text disappears when you close the page.</p></details><details><summary>How is reading time worked out?</summary><p>At about 238 words a minute, a typical silent reading speed for adults. Speaking time uses about 150 words a minute.</p></details><details><summary>Does it count words in other languages?</summary><p>Yes. It counts words in any language that uses spaces between words, including Hindi, Spanish, French and Arabic.</p></details></section><section class="wrap noprint more"><h2>Related tools</h2><ul class="rel"><li><a href="resume-maker.html">Resume maker</a></li></ul><h2>More free tools</h2><p><a href="photo-resizer.html">Photo and signature resizer</a> · <a href="image-to-pdf.html">Image to PDF converter</a> · <a href="image-compressor.html">Image compressor</a> · <a href="invoice-maker.html">Invoice and quotation maker</a> · <a href="tailor-measurement-sheet.html">Tailor measurement sheet</a> · <a href="qr-code-generator.html">QR code generator</a> · <a href="gst-vat-calculator.html">GST and VAT calculator</a> · <a href="emi-calculator.html">Loan and EMI calculator</a> · <a href="salary-calculator.html">Salary and overtime calculator</a> · <a href="delivery-bill-calculator.html">Milk and delivery bill calculator</a> · <a href="sip-calculator.html">SIP and compound interest calculator</a> · <a href="percentage-calculator.html">Percentage calculator</a> · <a href="age-calculator.html">Age calculator</a> · <a href="date-calculator.html">Days between dates</a> · <a href="attendance-calculator.html">Attendance percentage calculator</a> · <a href="maths-worksheets.html">Printable maths worksheets</a> · <a href="fee-receipt-maker.html">Tuition fee receipt maker</a> · <a href="multiplication-chart.html">Multiplication chart</a> · <a href="bp-sugar-log.html">Printable BP and sugar log</a> · <a href="bmi-calculator.html">BMI calculator</a></p></section>
+</main>
+<footer class="foot"><div class="wrap cols">
+<div><p class="fbrand">Vallabhaa Labs</p><p>ABCD</p></div>
+<div><p><a href="mailto:contact@vallabhaalabs.in">contact@vallabhaalabs.in</a></p></div>
+<div><p><a href="../apps.html">Apps</a><br><a href="../tools/index.html">Free tools</a><br><a href="../privacy.html">Privacy policy</a><br><a href="../terms.html">Terms of use</a></p></div>
+<div class="ftools"><p class="fbrand">Popular tools</p><p><a href="../tools/image-to-pdf.html">Image to PDF converter</a><br><a href="../tools/image-compressor.html">Image compressor</a><br><a href="../tools/photo-resizer.html">Photo and signature resizer</a><br><a href="../tools/qr-code-generator.html">QR code generator</a><br><a href="../tools/invoice-maker.html">Invoice and quotation maker</a><br><a href="../tools/resume-maker.html">Resume maker</a><br><a href="../tools/emi-calculator.html">Loan and EMI calculator</a><br><a href="../tools/gst-vat-calculator.html">GST and VAT calculator</a><br><a href="../tools/age-calculator.html">Age calculator</a><br><a href="../tools/percentage-calculator.html">Percentage calculator</a></p></div>
+</div><div class="wrap"><p class="copy">&copy; 2026 Vallabhaa Labs. Made in India.</p></div></footer>
+</body>
+</html>
