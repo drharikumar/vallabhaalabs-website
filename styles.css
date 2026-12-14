@@ -265,3 +265,36 @@ body:not([data-emode=select]) .eov{cursor:crosshair}
 .etools .btn{position:sticky;right:0;box-shadow:-10px 0 10px var(--card)}}
 .adwrap{margin-top:8px;margin-bottom:8px}.adwrap .adlabel{font-size:12px;color:#6b6b6b;margin:0 0 4px;text-transform:uppercase;letter-spacing:.06em}
 .adwrap ins{min-height:250px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:12px 0}
+.thumb{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:14px}
+.thumb img{max-width:100%;height:auto;display:block;margin:0 auto 6px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.thumb .tbox{height:190px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.thumb .tbox img{max-height:170px;transition:transform .2s}
+.org .thumb{cursor:grab}.tbtns{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin-top:4px}
+.tbtns button{border:1px solid var(--line);background:#fff;border-radius:6px;min-width:34px;min-height:34px;font-size:16px;cursor:pointer}
+fieldset.field{border:0;padding:0;margin:0 0 12px}fieldset.field legend{font-weight:600;margin-bottom:6px}
+.madefree{display:none}
+@media print{.madefree{display:block;position:fixed;right:0;bottom:0;margin:0;font-size:8px;color:#8a8a8a;font-family:Arial,sans-serif}}
+.nextstep p{margin:6px 0 14px}.nextstep .chip{display:inline-block;margin:4px 6px 4px 0;padding:6px 12px;border:1px solid var(--brand);border-radius:999px;color:var(--brand);text-decoration:none;font-size:15px;background:#fff}
+.nextstep .chip:hover{background:var(--brand);color:#fff}
+.inapp{background:#fff4d6;border:1px solid #e8c56a;border-radius:8px;padding:10px 12px;margin:8px 0}
+/* Embed mode (?embed=1) and embed code box */
+.embedcredit{display:none}
+html.embed header.top,html.embed footer.foot,html.embed .crumbs,html.embed .share,html.embed .adwrap,html.embed .help,html.embed .more,html.embed .embedbox,html.embed .cta,html.embed .nextstep,html.embed .inapp{display:none!important}
+html.embed .embedcredit{display:block;text-align:right;font-size:13px;margin:6px 12px}
+html.embed main{padding-top:0}
+.embedbox textarea{width:100%;font:13px/1.4 ui-monospace,monospace;padding:8px;border:1px solid #ccd;border-radius:8px;min-height:90px}
+#recent .recentlist{display:flex;flex-wrap:wrap;gap:8px}
+#recent .chip{display:inline-block;padding:6px 12px;border:1px solid #cfdad8;border-radius:999px;text-decoration:none;background:#f3f8f7}
+#pnote{color:#555;font-size:14px;margin:4px 0 10px}
+.bigwarn{background:#fff6e0;border:1px solid #f0d48a;border-radius:8px;padding:8px 12px;margin:8px 0}
+/* Crop photo + passport sheet */
+.cropstage{position:relative;display:inline-block;max-width:100%;touch-action:none;user-select:none;line-height:0}
+.cropstage img{max-width:100%;max-height:70vh;display:block}
+.cropbox{position:absolute;border:2px solid #fff;outline:1px solid #123c3a;box-shadow:0 0 0 9999px rgba(0,0,0,.45);cursor:move;touch-action:none}
+.cropstage{overflow:hidden}
+.cropres{position:absolute;right:-10px;bottom:-10px;width:22px;height:22px;background:#f4b740;border:2px solid #fff;border-radius:50%;cursor:nwse-resize}
+.sheetprev{max-width:100%;height:auto;border:1px solid #ddd;background:#fff;max-height:70vh}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px;row-gap:2px}.crumbs a{display:inline-flex;align-items:center;min-height:32px}
+html.embed .pagehead{padding-top:6px;padding-bottom:4px}html.embed .pagehead .eyebrow,html.embed .pagehead .lead{display:none}
+html.embed h1{font-size:22px;margin:2px 0 6px}html.embed body{background:transparent}
