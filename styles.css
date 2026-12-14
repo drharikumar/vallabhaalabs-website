@@ -298,3 +298,15 @@ html.embed main{padding-top:0}
 .crumbs{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px;row-gap:2px}.crumbs a{display:inline-flex;align-items:center;min-height:32px}
 html.embed .pagehead{padding-top:6px;padding-bottom:4px}html.embed .pagehead .eyebrow,html.embed .pagehead .lead{display:none}
 html.embed h1{font-size:22px;margin:2px 0 6px}html.embed body{background:transparent}
+/* 14 Dec pain fixes: keep-local line, checker list, white bg canvas */
+.keeplocal{display:block;margin:.5em 0 0;font-size:14px;color:#0f5f5a}
+.warn{color:#9a6700;font-weight:600}
+.checks{list-style:none;padding:0;margin:.6em 0}.checks li{padding:6px 0;border-bottom:1px solid #eee;font-size:15px}.checks li b{display:inline-block;width:1.4em}
+.checks li.ok,.checks li.bad,.checks li.warn{font-weight:400;color:inherit}.checks li.ok b{color:#127a3e}.checks li.bad b{color:#b42318}.checks li.warn b{color:#9a6700}
+.chkpv{max-width:220px;max-height:260px;border:1px solid #ddd;border-radius:6px}
+.bgcv{max-width:100%;height:auto;max-height:520px}
+.brushset{border:1px solid #e3e3e3;border-radius:8px;padding:8px 12px}.brushset legend{font-weight:600;padding:0 4px}
+.thumb.checker img{background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/16px 16px}
+
+/* language switch (Spanish pages, 14 Dec 2026) */
+.langlink{margin:.25rem auto -.5rem;font-size:14px;text-align:right}
