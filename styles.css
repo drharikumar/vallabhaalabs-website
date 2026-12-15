@@ -310,3 +310,13 @@ html.embed h1{font-size:22px;margin:2px 0 6px}html.embed body{background:transpa
 
 /* language switch (Spanish pages, 14 Dec 2026) */
 .langlink{margin:.25rem auto -.5rem;font-size:14px;text-align:right}
+
+/* 15 Dec audit fixes batch 1 */
+.donepanel{border:2px solid #127a3e;background:#effaf3;border-radius:12px;padding:12px 16px;margin:8px 0 16px}.donebig{font-size:20px;font-weight:700;color:#127a3e;margin:0}.donesub{margin:4px 0 0}
+.tsearch{position:relative;max-width:640px;margin:16px 0 8px}.tsearch input{width:100%;font-size:18px;padding:12px 14px;border:2px solid #cfdad8;border-radius:10px;box-sizing:border-box}
+.tres{list-style:none;margin:6px 0 0;padding:0;border:1px solid #e3e3e3;border-radius:10px;background:#fff}.tres li a,.tres li.none{display:block;padding:12px 14px;text-decoration:none;border-bottom:1px solid #f0f0f0}.tres li a:hover,.tres li a:focus{background:#f3f8f7}
+.sr{position:absolute;left:-9999px}
+.doors .doorlist{margin:6px 0 0;padding-left:18px}.doors .doorlist li{margin:4px 0}
+.backupbar p{background:#f6f8f8;border:1px solid #e3e8e8;border-radius:10px;padding:10px 14px;font-size:15px}.backupbar.due p{background:#fff7e6;border-color:#f0c36d}.bkrest{cursor:pointer}
+.testing .card{border-color:#127a3e}.soonlist{columns:2;padding-left:18px}
+@media(max-width:600px){.soonlist{columns:1}}

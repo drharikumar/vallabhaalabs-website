@@ -65,6 +65,10 @@
 document.addEventListener('click',e=>{const b=e.target.closest('[data-share]');if(!b)return;const u=b.dataset.share;if(navigator.share){navigator.share({title:document.title,url:u}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(()=>{b.textContent='Link copied'})}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy-embed]');if(!b)return;const t=b.closest('details').querySelector('textarea');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>{b.textContent='Code copied'},()=>{document.execCommand('copy');b.textContent='Code copied'})});
 try{const m=document.querySelector('meta[name=vl-tool]'),K='vl-recent';let r=JSON.parse(localStorage.getItem(K)||'[]');if(m&&!document.documentElement.classList.contains('embed')){const [s,n]=m.content.split('|');r=[[s,n]].concat(r.filter(x=>x[0]!==s)).slice(0,6);localStorage.setItem(K,JSON.stringify(r))}const box=document.getElementById('recent');if(box&&r.length){const l=box.querySelector('.recentlist');r.forEach(([s,n])=>{const a=document.createElement('a');a.href='tools/'+s+'.html';a.className='chip';a.textContent=n;l.append(a)});box.hidden=false}}catch(e){}
+try{const K='vl-pins',m=document.querySelector('meta[name=vl-tool]');let p=JSON.parse(localStorage.getItem(K)||'[]');const b=document.querySelector('[data-pin]');
+ const lab=()=>{if(b&&m)b.textContent=p.some(x=>x[0]===m.content.split('|')[0])?'★ Pinned (tap to unpin)':'☆ Pin this tool'};lab();
+ if(b&&m)b.onclick=()=>{const [s,n]=m.content.split('|');p=p.some(x=>x[0]===s)?p.filter(x=>x[0]!==s):[[s,n]].concat(p).slice(0,12);localStorage.setItem(K,JSON.stringify(p));lab()};
+ const box=document.getElementById('pinned');if(box&&p.length){const l=box.querySelector('.recentlist');p.forEach(([s,n])=>{const a=document.createElement('a');a.href='tools/'+s+'.html';a.className='chip';a.textContent='★ '+n;l.append(a)});box.hidden=false}}catch(e){}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(()=>{});
 </script>
 </body>
