@@ -1,4 +1,6 @@
+/* © 2026 Vallabhaa Labs. All rights reserved. */
 :root{
+  --vl-k9:0;
   --ink:#16201f; --muted:#56635f; --bg:#fbf8f2; --card:#fff; --line:#e7e1d5;
   --brand:#123c3a; --accent:#f4b740; --link:#0f5f5a;
   --r:16px; --max:1080px;
@@ -96,7 +98,7 @@ input:focus-visible,select:focus-visible,.btn:focus-visible{outline:3px solid va
 .frame{max-width:100%;max-height:420px;width:auto;height:auto;border:2px dashed #b9b0a0;background:#fff;touch-action:none;cursor:grab;image-rendering:auto}
 .result{margin:0;font-size:16px}
 .ok{color:#127a3e;font-weight:600}.bad{color:#b42318;font-weight:600}
-.btn.disabled{opacity:.45;pointer-events:none}
+.btn.disabled{background:#e9e4da;border-color:#e9e4da;color:#5d6764;pointer-events:none}
 .big{font-size:clamp(34px,6vw,48px);font-weight:800;margin:0 0 12px;color:var(--brand);font-variant-numeric:tabular-nums}
 .ebar{height:14px;border-radius:999px;background:#f4b740;overflow:hidden;margin-bottom:14px}
 .ebar i{display:block;height:100%;background:var(--brand)}
@@ -139,11 +141,11 @@ button.btn{font:inherit;font-weight:700;cursor:pointer}
 .sheet.small{min-height:0}
 .sheet h2{margin:0 0 6px;font-size:22px}
 .sheet p{margin:.3em 0}
-.muted{color:#999}
+.muted{color:#6b6b6b}
 .shead{display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid #123c3a;padding-bottom:14px;margin-bottom:14px}
 .sright{text-align:right}.sright h2{color:#123c3a;text-transform:uppercase;letter-spacing:.06em}
 .slogo{max-height:64px;max-width:160px;display:block;margin-bottom:8px}
-.lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#777;margin:0!important}
+.lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#666;margin:0!important}
 .billto{margin-bottom:14px}
 .lines,.tots,.kv{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .lines th{background:#f3efe6;text-align:left;font-size:12px;padding:7px 8px}
@@ -155,7 +157,7 @@ button.btn{font:inherit;font-weight:700;cursor:pointer}
 .kv.meas td:last-child{height:26px}.fill{display:inline-block;width:80%;border-bottom:1px solid #aaa;height:1em}
 .sblock{margin-top:14px}
 .sign{margin-top:30px!important}
-.madewith{margin-top:24px!important;font-size:10.5px;color:#999;text-align:center}
+.madewith{margin-top:24px!important;font-size:10.5px;color:#6b6b6b;text-align:center}
 /* resume */
 .resume h1{font-size:26px;margin:0}.rtitle{font-size:15px;color:#0f5f5a;font-weight:600}
 .resume h3{font-size:12.5px;text-transform:uppercase;letter-spacing:.1em;color:#123c3a;border-bottom:1px solid #ddd;padding-bottom:3px;margin:16px 0 6px}
@@ -172,7 +174,7 @@ button.btn{font:inherit;font-weight:700;cursor:pointer}
 .wgrid{display:grid;gap:14px 18px;font-size:17px;font-variant-numeric:tabular-nums}
 .wgrid.c3{grid-template-columns:repeat(3,1fr)}.wgrid.c5{grid-template-columns:repeat(5,1fr)}
 @media (max-width:560px){.wgrid.c3{grid-template-columns:repeat(2,1fr)}.wgrid.c5{grid-template-columns:repeat(3,1fr)}}
-.wq{white-space:nowrap}.qn{color:#888;font-size:12px;margin-right:4px}
+.wq{white-space:nowrap}.qn{color:#666;font-size:12px;margin-right:4px}
 .blank{display:inline-block;width:56px;border-bottom:1.5px solid #333}
 .wq.col{display:flex;gap:4px}.stack{text-align:right;min-width:70px}.stack .line{border-top:1.5px solid #333;min-height:1.4em}
 .keyg b{color:#0f5f5a}
@@ -320,3 +322,43 @@ html.embed h1{font-size:22px;margin:2px 0 6px}html.embed body{background:transpa
 .backupbar p{background:#f6f8f8;border:1px solid #e3e8e8;border-radius:10px;padding:10px 14px;font-size:15px}.backupbar.due p{background:#fff7e6;border-color:#f0c36d}.bkrest{cursor:pointer}
 .testing .card{border-color:#127a3e}.soonlist{columns:2;padding-left:18px}
 @media(max-width:600px){.soonlist{columns:1}}
+
+/* 15 Dec audit batch 2 */
+.fmtline p{font-size:14px;color:var(--muted);margin:0 0 12px}
+.errtoast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);max-width:min(560px,92vw);background:#2b1210;color:#fff;border-radius:12px;padding:12px 16px;z-index:50;box-shadow:0 6px 24px rgba(0,0,0,.3);font-size:15px}
+.errtoast .link{color:#ffd78a;margin-left:6px}
+@media (prefers-color-scheme:dark){
+:root{--ink:#e9efed;--muted:#a9b7b3;--bg:#0f1716;--card:#18221f;--line:#2c3a37;--link:#7fd1c6;color-scheme:dark}
+a:hover{color:#b6ece4}
+.card,.panel{background:var(--card);border-color:var(--line)}
+input[type=number],select,input[type=file],input:not([type]),input[type=text],input[type=date],input[type=email],input[type=month],input[type=search],textarea{background:#111a18;color:var(--ink);border-color:#3a4a46}
+.tsearch input{background:#111a18;color:var(--ink);border-color:#3a4a46}
+.tres{background:#18221f;border-color:#2c3a37}.tres li a,.tres li.none{border-color:#22302d}.tres li a:hover,.tres li a:focus{background:#22302d}
+.sched,.pages button,.etools button:not(.btn),.ephead button,.tbtns button,.thumb,.x{background:var(--card);color:var(--ink)}
+.sched thead th,.log .grid th{background:#22302d;color:var(--ink)}
+.pages li,.limits li{background:#1e2a27}
+.btn.soon{background:#2a3532;border-color:#2a3532}
+.btn.ghostdark{color:var(--ink);border-color:var(--ink)}
+.note{background:#173a35;color:#bfeee6}
+.nextstep .chip{background:transparent;color:#7fd1c6;border-color:#7fd1c6}
+#recent .chip{background:#1e2a27;border-color:#2c3a37;color:var(--ink)}
+.inapp,.bigwarn,.backupbar.due p{background:#3a2f12;border-color:#6b5520;color:#f6e7bf}
+.backupbar p{background:#1e2a27;border-color:#2c3a37}
+.donepanel{background:#123222;border-color:#3fb37a}.donebig{color:#7fe0aa}
+.ok{color:#7fe0aa}.bad{color:#ff9b8f}.warn{color:#f3c96b}
+.keeplocal{color:#8fd6cb}
+.checks li{border-color:#22302d}
+.cta{background:#18221f}
+
+.eyebrow,.pagehead .eyebrow{color:var(--accent)}.btn.disabled{background:#2a3532;border-color:#2a3532;color:#a9b7b3}#pnote{color:var(--muted)}.big{color:#8fe3d6}.sheet .muted{color:#6b6b6b}
+/* paper and previews stay white, like the real document */
+.sheet,.epage,.frame,.sigpad,.sheetprev,.chkpv,canvas{background:#fff;color:#111}
+}
+@media (prefers-color-scheme:dark){html .ctc .seg label,html .ctc details.box,html .ctc .kpi{background:var(--card)}html .ctc .kpi.win{background:#173a35;border-color:#3fb37a}.kv td:first-child{color:var(--muted)}.sheet .kv td:first-child{color:#555}}
+/* 15 Dec phone optimisation */
+.help summary{padding:10px 0;min-height:44px;box-sizing:border-box}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent,#0e6b62);vertical-align:middle}
+.cardfoot a{display:inline-block;padding:10px 0}
+@media (max-width:420px){.row2e{grid-template-columns:1fr}.panel{min-width:0}}
+@media (pointer:coarse){.ftools a,.foot a,.related a,.trow a,.doorlist a,a.plain{display:inline-block;padding:7px 0}.doorlist li{margin:0}}
+.btn-secondary{min-height:40px}
