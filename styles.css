@@ -366,3 +366,8 @@ input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(-
 /* 17 Dec private one-sentence feedback (feedback.py) */
 .fbbox{margin:8px 0 0}.fbbox label{display:block;font-weight:600;margin-bottom:4px}.fbrow{display:flex;gap:8px;flex-wrap:wrap}.fbrow input[type=text]{flex:1 1 220px;min-height:44px;padding:8px 10px;font:inherit;border:1px solid #9aa;border-radius:8px}.fbrow button{min-height:44px}.fbhp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.fbnote{font-size:13px;color:#555;margin:4px 0 0}@media (prefers-color-scheme:dark){.fbnote{color:#bbb}}
 @media (prefers-color-scheme:dark){.fbrow input[type=text]{background:#1b1f1e;color:#eee;border-color:#567}}
+
+/* 18 Dec language bar (langbar.py) */
+.langbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;justify-content:center;background:#e7f3f1;color:#123c3a;padding:8px 12px;font-size:15px;border-bottom:1px solid #b9d8d3}.langbar .btn,.langbar button{min-height:44px;margin:0}
+@media (prefers-color-scheme:dark){.langbar{background:#16302d;color:#e6f2ef;border-color:#2c5550}}
+@media print{.langbar{display:none}}
