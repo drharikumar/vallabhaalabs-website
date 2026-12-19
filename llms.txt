@@ -1,0 +1,93 @@
+# Vallabhaa Labs
+
+> Free browser tools for PDFs, photos, invoices, money, everyday calculations and astrology. No sign-up, no limits, files never leave the user's device. Calculations are tested against official or leading references.
+
+## Images and PDF
+
+- [Edit PDF](https://vallabhaa.com/tools/edit-pdf.html): Change words, add text, sign, whiteout and highlight. No upload, no limits.
+- [Compress PDF](https://vallabhaa.com/tools/compress-pdf.html): Make a PDF smaller, or under a size in KB, for email and uploads.
+- [PDF to Word](https://vallabhaa.com/tools/pdf-to-word.html): Turn a PDF into an editable Word document (DOCX).
+- [Photo and signature resizer](https://vallabhaa.com/tools/photo-resizer.html): Exact KB and pixel size for exam, job, passport and visa forms.
+- [Image to PDF converter](https://vallabhaa.com/tools/image-to-pdf.html): Combine photos and scans into one PDF, in the order you want.
+- [Image compressor](https://vallabhaa.com/tools/image-compressor.html): Shrink photos to 20, 50, 100 KB or any size. Several at once.
+- [Merge PDF](https://vallabhaa.com/tools/merge-pdf.html): Join PDFs into one file in the order you want. No limits.
+- [Split PDF](https://vallabhaa.com/tools/split-pdf.html): Take out or remove pages, or save every page separately.
+- [Signature maker](https://vallabhaa.com/tools/signature-maker.html): Draw or type a signature and get a clean transparent PNG.
+- [Image converter](https://vallabhaa.com/tools/image-converter.html): PNG to JPG, JPG to PNG, WebP to JPG, several at once.
+- [Name and date on photo](https://vallabhaa.com/tools/name-date-on-photo.html): Name and photo date in a strip below your photo, for exam forms.
+- [Crop and rotate photo](https://vallabhaa.com/tools/crop-image.html): Crop to any shape or ratio, rotate and flip a photo.
+- [Passport photo sheet](https://vallabhaa.com/tools/passport-photo-sheet.html): 6 or 8 passport photos on one 4×6 print, any country size.
+- [HEIC to JPG](https://vallabhaa.com/tools/heic-to-jpg.html): Turn iPhone HEIC photos into JPG or PNG, many at once.
+- [White background maker](https://vallabhaa.com/tools/white-background-photo.html): Make a photo background plain white, with no beauty filters.
+- [Signature cleaner](https://vallabhaa.com/tools/signature-cleaner.html): Phone photo of a signature to crisp black on white.
+- [Photo checker for forms](https://vallabhaa.com/tools/photo-checker.html): Check a photo or signature against exam and passport rules before you upload.
+- [PDF to JPG](https://vallabhaa.com/tools/pdf-to-jpg.html): Save PDF pages as JPG or PNG pictures, all in one ZIP.
+- [Rotate and organise PDF](https://vallabhaa.com/tools/rotate-pdf.html): Fix sideways pages, reorder or delete pages, with previews.
+- [Add page numbers](https://vallabhaa.com/tools/add-page-numbers-to-pdf.html): Page 1, Page 1 of 10 and more, where you want them.
+- [Watermark PDF](https://vallabhaa.com/tools/watermark-pdf.html): Stamp CONFIDENTIAL, DRAFT or your logo on every page.
+
+## Business
+
+- [Invoice and quotation maker](https://vallabhaa.com/tools/invoice-maker.html): A PDF invoice, quotation or estimate with your logo, GST/VAT and terms.
+- [Tailor measurement sheet](https://vallabhaa.com/tools/tailor-measurement-sheet.html): Measurement cards for shirts, trousers, kurtas, blouses, dresses and suits.
+- [QR code generator](https://vallabhaa.com/tools/qr-code-generator.html): Links, Wi-Fi, WhatsApp, UPI payments. PNG or SVG download.
+- [GST and VAT calculator](https://vallabhaa.com/tools/gst-vat-calculator.html): Add or remove GST, VAT or sales tax at any rate.
+- [Margin, markup and break-even calculator](https://vallabhaa.com/tools/margin-markup-calculator.html): Margin vs markup, the price for a target margin, and your break-even sales.
+
+## Money
+
+- [Loan and EMI calculator](https://vallabhaa.com/tools/emi-calculator.html): Monthly payment, total interest and yearly schedule, in any currency.
+- [Salary and overtime calculator](https://vallabhaa.com/tools/salary-calculator.html): 
+- [Milk and delivery bill calculator](https://vallabhaa.com/tools/delivery-bill-calculator.html): Monthly bill for milk, newspaper, water cans or any daily delivery.
+- [SIP and compound interest calculator](https://vallabhaa.com/tools/sip-calculator.html): How a monthly investment and lump sum grow over the years.
+- [Freelancer rate and tax set-aside calculator](https://vallabhaa.com/tools/freelancer-rate-calculator.html): Hourly and day rate, monthly tax set-aside and cash runway for freelancers.
+- [CTC to in-hand salary calculator (India)](https://vallabhaa.com/tools/ctc-inhand-salary-calculator.html): Monthly take-home from CTC, new vs old tax regime, with PF, HRA and bonus.
+- [Dividend reinvestment (DRIP) and snowball calculator](https://vallabhaa.com/tools/dividend-reinvestment-calculator.html): Dividend income growth with DRIP or cash, after tax and inflation, and when it hits your target.
+- [Foreign investment return calculator (currency effect)](https://vallabhaa.com/tools/foreign-investment-return-calculator.html): How much of your foreign investment return came from the share price and how much from the exchange rate.
+- [Debt payoff calculator (snowball vs avalanche)](https://vallabhaa.com/tools/debt-payoff-calculator.html): What to pay on each card and loan, your debt-free month, snowball vs avalanche.
+- [SaaS unit economics calculator (MRR, LTV, CAC payback)](https://vallabhaa.com/tools/saas-unit-economics-calculator.html): Where your MRR is heading, LTV vs CAC, payback months and break-even for a subscription business.
+- [Mortgage refinance calculator (break-even and points)](https://vallabhaa.com/tools/mortgage-refinance-calculator.html): New payment, true break-even month for closing costs and points, and whether refinancing pays off.
+- [Rent vs buy calculator](https://vallabhaa.com/tools/rent-vs-buy-calculator.html): Buying vs renting and investing the difference, year by year, and when buying starts to win.
+- [Quarterly estimated tax calculator (US, 1099)](https://vallabhaa.com/tools/quarterly-estimated-tax-calculator.html): How much federal estimated tax to pay each quarter as a freelancer or 1099 contractor, with due dates.
+- [House affordability calculator](https://vallabhaa.com/tools/house-affordability-calculator.html): The most you can spend on a home from income, debts and down payment, with the monthly payment.
+
+## Everyday calculators
+
+- [Percentage calculator](https://vallabhaa.com/tools/percentage-calculator.html): Percent of, percent change and marks percentage.
+- [Age calculator](https://vallabhaa.com/tools/age-calculator.html): Exact age, age on a date for exam forms, next birthday.
+- [Days between dates](https://vallabhaa.com/tools/date-calculator.html): Days and working days between dates, or a date plus N days.
+- [Printable 2027 calendar and planner](https://vallabhaa.com/tools/printable-calendar.html): Year on one page or a monthly planner, with holidays for 138 countries. A4 or Letter.
+- [Timesheet calculator with overtime](https://vallabhaa.com/tools/timesheet-calculator.html): Hours, breaks, night shifts, daily or weekly overtime and pay for a week or two. Printable.
+
+## Astrology
+
+- [Panchang for any city (today and any date)](https://vallabhaa.com/tools/panchang.html): Tithi, nakshatra, yoga, Rahu kaal, sunrise and the Hindu month for any city and date.
+- [Festival calendar 2027 for your city (all faiths)](https://vallabhaa.com/tools/festival-calendar-2027.html): Diwali, Eid, Easter, Passover, Lunar New Year and more in 2027, dated for your own city.
+- [Numerology calculator (name number, moolank, life path)](https://vallabhaa.com/tools/numerology-calculator.html): Name number, moolank, bhagyank and life path, with a spelling comparison for names.
+- [Kundli (birth chart) calculator](https://vallabhaa.com/tools/kundli-calculator.html): Vedic birth chart: planets, lagna, nakshatra and dasha, North and South Indian style.
+- [Kundli matching (guna milan) calculator](https://vallabhaa.com/tools/kundli-matching.html): Guna milan out of 36 with all eight kootas, Nadi and Bhakoot dosha.
+- [Chinese zodiac and lunar calendar](https://vallabhaa.com/tools/chinese-zodiac-calculator.html): Your animal and element, lunar birthday, and each year's Chinese festivals.
+- [Hijri date converter (Islamic calendar)](https://vallabhaa.com/tools/hijri-date-converter.html): Islamic date today, Hijri to Gregorian and back, Ramadan and Eid dates.
+- [Prayer times for any city](https://vallabhaa.com/tools/prayer-times.html): Fajr to Isha for any city, your country's method, printable month.
+- [Rashi phal today (Moon transit and Chandrashtama)](https://vallabhaa.com/tools/rashi-phal-today.html): Moon transit from your rashi, Tara bala and Chandrashtama days.
+- [Sade Sati calculator and Saturn transit](https://vallabhaa.com/tools/sade-sati-calculator.html): Sade Sati and Shani Dhaiya dates for your rashi, plus Jupiter and Rahu transits.
+- [Moon sign, nakshatra and janma tithi finder](https://vallabhaa.com/tools/moon-sign-nakshatra-calculator.html): Your rashi, nakshatra, lagna, sun signs and janma tithi birthdays.
+
+## Writing and documents
+
+- [Resume maker](https://vallabhaa.com/tools/resume-maker.html): 
+- [Word counter](https://vallabhaa.com/tools/word-counter.html): Words, characters, reading time and post limits.
+- [JSON formatter, CSV cleaner & duplicate remover](https://vallabhaa.com/tools/json-csv-formatter.html): Format and check JSON, fix CSV files, and remove duplicate lines, without uploading.
+
+## Students and teachers
+
+- [Attendance percentage calculator](https://vallabhaa.com/tools/attendance-calculator.html): 
+- [Printable maths worksheets](https://vallabhaa.com/tools/maths-worksheets.html): 
+- [Tuition fee receipt maker](https://vallabhaa.com/tools/fee-receipt-maker.html): 
+- [Multiplication chart](https://vallabhaa.com/tools/multiplication-chart.html): Printable charts up to 20, single tables, blank practice sheets.
+
+## Health
+
+- [Printable BP and sugar log](https://vallabhaa.com/tools/bp-sugar-log.html): 
+- [BMI calculator](https://vallabhaa.com/tools/bmi-calculator.html): BMI in kg/cm or lb/ft, with your healthy weight range.
+
