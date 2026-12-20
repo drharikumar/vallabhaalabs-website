@@ -371,3 +371,18 @@ input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(-
 .langbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;justify-content:center;background:#e7f3f1;color:#123c3a;padding:8px 12px;font-size:15px;border-bottom:1px solid #b9d8d3}.langbar .btn,.langbar button{min-height:44px;margin:0}
 @media (prefers-color-scheme:dark){.langbar{background:#16302d;color:#e6f2ef;border-color:#2c5550}}
 @media print{.langbar{display:none}}
+
+.promiseline{background:rgba(29,107,44,.08);border-left:4px solid #1d6b2c;border-radius:8px;padding:10px 14px;margin:0 0 12px;font-size:15px}
+.devbadge{display:inline-block;margin:8px 0 0;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:600;background:#eef0f4;color:#3b4252}.devbadge[data-s="2"]{background:#e3f4e6;color:#1d6b2c}
+@media print{.devbadge{display:none}}
+.privfacts{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:var(--card)}.privfacts summary{cursor:pointer;font-weight:600;min-height:32px}
+
+/* v23 invoice/resume (US review 20 Dec 2026) */
+.vlchk{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:600}
+.vllog{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;background:var(--card)}.vllog summary{cursor:pointer;font-weight:700;min-height:28px}
+.vltip{background:var(--card);border-left:3px solid #0f7a4f;padding:8px 10px;border-radius:6px}
+.paidmark{display:inline-block;margin:12px 0 0;padding:4px 12px;border:2px solid #0f7a4f;color:#0f7a4f;font-weight:800;border-radius:6px;letter-spacing:.04em}
+.payonline{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}.payonline a{color:#0f5f5a;overflow-wrap:anywhere}.payqr{width:96px;height:96px;image-rendering:pixelated;flex:none}
+.sigbox{margin-top:26px}.sigrow{display:grid;grid-template-columns:2fr 2fr 1fr;gap:18px;margin-top:34px}.sigrow span{border-top:1px solid #444;padding-top:4px;font-size:12px;color:#555}
+.cletter p{margin:0 0 .9em}.cletter{font-size:14px;line-height:1.55}.clbye{margin-top:1.4em!important}
+@media (max-width:480px){.item{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 44px}.item input[data-k="d"]{grid-column:1/-1}}

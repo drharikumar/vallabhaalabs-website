@@ -50,6 +50,8 @@
 - [Rent vs buy calculator](https://vallabhaa.com/tools/rent-vs-buy-calculator.html): Buying vs renting and investing the difference, year by year, and when buying starts to win.
 - [Quarterly estimated tax calculator (US, 1099)](https://vallabhaa.com/tools/quarterly-estimated-tax-calculator.html): How much federal estimated tax to pay each quarter as a freelancer or 1099 contractor, with due dates.
 - [House affordability calculator](https://vallabhaa.com/tools/house-affordability-calculator.html): The most you can spend on a home from income, debts and down payment, with the monthly payment.
+- [Loan prepayment calculator](https://vallabhaa.com/tools/loan-prepayment-calculator.html): Interest saved by a part payment: lower EMI or shorter tenure, side by side.
+- [Compare two loan offers](https://vallabhaa.com/tools/compare-loans-calculator.html): Two loan offers side by side: EMI, interest, fees and true cost.
 
 ## Everyday calculators
 
@@ -85,6 +87,13 @@
 - [Printable maths worksheets](https://vallabhaa.com/tools/maths-worksheets.html): 
 - [Tuition fee receipt maker](https://vallabhaa.com/tools/fee-receipt-maker.html): 
 - [Multiplication chart](https://vallabhaa.com/tools/multiplication-chart.html): Printable charts up to 20, single tables, blank practice sheets.
+- [Exam forms open now (India)](https://vallabhaa.com/tools/exam-forms-open-now.html): Which exam forms are open now, with the exact photo and signature size for each.
+- [UPSC 2027 photo size](https://vallabhaa.com/tools/upsc-photo-signature-size.html): Exact UPSC 2027 upload sizes from the official notice, one tap to resize.
+- [NEET UG 2026 photo size](https://vallabhaa.com/tools/neet-photo-signature-size.html): Exact NEET UG 2026 upload sizes from the official notice, one tap to resize.
+- [JEE Main 2027 photo size](https://vallabhaa.com/tools/jee-main-photo-signature-size.html): Exact JEE Main 2027 upload sizes from the official notice, one tap to resize.
+- [IBPS 2026 photo size](https://vallabhaa.com/tools/ibps-photo-signature-size.html): Exact IBPS 2026 upload sizes from the official notice, one tap to resize.
+- [SSC 2026 photo size](https://vallabhaa.com/tools/ssc-signature-size.html): Exact SSC 2026 upload sizes from the official notice, one tap to resize.
+- [UP Police Constable 2026 photo size](https://vallabhaa.com/tools/up-police-signature-size.html): Exact UP Police Constable 2026 upload sizes from the official notice, one tap to resize.
 
 ## Health
 
