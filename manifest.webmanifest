@@ -1,23 +1,128 @@
 {
+ "id": "/tools/index.html",
  "name": "Vallabhaa Labs free tools",
  "short_name": "Vallabhaa Tools",
- "description": "Free tools for PDFs, photos, invoices and everyday calculations. Work offline after first use.",
+ "description": "Free, private tools for PDFs, photos, invoices, resumes and everyday calculations. Compress, merge, split and edit PDFs, resize photos to exact KB and pixel sizes, make invoices, quotes and resumes as PDF, and work out loans, tax and dates. Everything runs on your device: no sign-up, no limits, no watermark, and your files are never uploaded.",
+ "lang": "en",
+ "dir": "ltr",
  "start_url": "./tools/index.html",
  "scope": "./",
  "display": "standalone",
  "background_color": "#fbf8f2",
  "theme_color": "#123c3a",
+ "categories": [
+  "productivity",
+  "business",
+  "utilities"
+ ],
  "icons": [
   {
    "src": "logo-192.png",
    "sizes": "192x192",
-   "type": "image/png"
+   "type": "image/png",
+   "purpose": "any"
   },
   {
    "src": "logo-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
+  },
+  {
+   "src": "logo-maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "logo-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "screen-wide-tools.png",
+   "sizes": "1280x720",
+   "type": "image/png",
+   "form_factor": "wide",
+   "label": "All free tools, searchable, on one page"
+  },
+  {
+   "src": "screen-wide-invoice.png",
+   "sizes": "1280x720",
+   "type": "image/png",
+   "form_factor": "wide",
+   "label": "Invoice maker with live preview and PDF download"
+  },
+  {
+   "src": "screen-narrow-tools.png",
+   "sizes": "390x844",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Tools on a phone"
+  },
+  {
+   "src": "screen-narrow-resizer.png",
+   "sizes": "390x844",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Photo and signature resizer with exam presets"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "PDF tools",
+   "short_name": "PDF",
+   "url": "./tools/pdf-tools.html",
+   "description": "Compress, merge, split and edit PDFs",
+   "icons": [
+    {
+     "src": "logo-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Invoice maker",
+   "short_name": "Invoice",
+   "url": "./tools/invoice-maker.html",
+   "description": "Make an invoice or quote as PDF",
+   "icons": [
+    {
+     "src": "logo-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Resume maker",
+   "short_name": "Resume",
+   "url": "./tools/resume-maker.html",
+   "description": "Make a resume or cover letter as PDF",
+   "icons": [
+    {
+     "src": "logo-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Passport photo sheet",
+   "short_name": "Passport",
+   "url": "./tools/passport-photo-sheet.html",
+   "description": "Print passport photos on one sheet",
+   "icons": [
+    {
+     "src": "logo-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
   }
  ]
 }
