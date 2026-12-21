@@ -386,3 +386,6 @@ input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(-
 .sigbox{margin-top:26px}.sigrow{display:grid;grid-template-columns:2fr 2fr 1fr;gap:18px;margin-top:34px}.sigrow span{border-top:1px solid #444;padding-top:4px;font-size:12px;color:#555}
 .cletter p{margin:0 0 .9em}.cletter{font-size:14px;line-height:1.55}.clbye{margin-top:1.4em!important}
 @media (max-width:480px){.item{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 44px}.item input[data-k="d"]{grid-column:1/-1}}
+/* v24 bad-file line (badfile.py) */
+.vlbad{color:#b42318;font-weight:600;margin:6px 0}
+@media (prefers-color-scheme:dark){.vlbad{color:#ff9b8f}}
