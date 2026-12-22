@@ -389,3 +389,4 @@ input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(-
 /* v24 bad-file line (badfile.py) */
 .vlbad{color:#b42318;font-weight:600;margin:6px 0}
 @media (prefers-color-scheme:dark){.vlbad{color:#ff9b8f}}
+.doneshare{margin:6px 0 0}
