@@ -26,9 +26,9 @@
 - [Add page numbers](https://vallabhaa.com/tools/add-page-numbers-to-pdf.html): Page 1, Page 1 of 10 and more, where you want them.
 - [Watermark PDF](https://vallabhaa.com/tools/watermark-pdf.html): Stamp CONFIDENTIAL, DRAFT or your logo on every page.
 - [US passport and visa photo size](https://vallabhaa.com/tools/us-passport-photo-size.html): US passport and visa photo size from the official rules, one tap to make it.
-- [UK passport photo size](https://vallabhaa.com/tools/uk-passport-photo-size.html): UK passport photo size from the official rules, one tap to make it.
-- [Canadian passport photo size](https://vallabhaa.com/tools/canada-passport-photo-size.html): Canadian passport photo size from the official rules, one tap to make it.
-- [Australian passport photo size](https://vallabhaa.com/tools/australia-passport-photo-size.html): Australian passport photo size from the official rules, one tap to make it.
+- [UK passport photo size](https://vallabhaa.com/tools/uk-passport-photo-size.html): UK passport photo size and who may take it, from the official rules.
+- [Canadian passport photo size](https://vallabhaa.com/tools/canada-passport-photo-size.html): Canadian passport photo size and who may take it, from the official rules.
+- [Australian passport photo size](https://vallabhaa.com/tools/australia-passport-photo-size.html): Australian passport photo size and who may take it, from the official rules.
 - [Schengen visa photo size](https://vallabhaa.com/tools/schengen-visa-photo-size.html): Schengen visa photo size from the official rules, one tap to make it.
 
 ## Business

@@ -116,7 +116,7 @@ input:focus-visible,select:focus-visible,.btn:focus-visible{outline:3px solid va
 /* document tools (invoice, resume, worksheets, receipts) */
 .tool.wide{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}
 @media (max-width:900px){.tool.wide{grid-template-columns:1fr}}
-input:not([type]),input[type=text],input[type=date],input[type=email],input[type=month],textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #cfc7b8;border-radius:10px;background:#fff;color:var(--ink);min-height:44px}
+input:not([type]),input[type=text],input[type=date],input[type=email],input[type=month],input[type=url],input[type=tel],textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #cfc7b8;border-radius:10px;background:#fff;color:var(--ink);min-height:44px}
 textarea{resize:vertical;line-height:1.4}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .row2e{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -331,7 +331,7 @@ html.embed h1{font-size:22px;margin:2px 0 6px}html.embed body{background:transpa
 :root{--ink:#e9efed;--muted:#a9b7b3;--bg:#0f1716;--card:#18221f;--line:#2c3a37;--link:#7fd1c6;color-scheme:dark}
 a:hover{color:#b6ece4}
 .card,.panel{background:var(--card);border-color:var(--line)}
-input[type=number],select,input[type=file],input:not([type]),input[type=text],input[type=date],input[type=email],input[type=month],input[type=search],textarea{background:#111a18;color:var(--ink);border-color:#3a4a46}
+input[type=number],select,input[type=file],input:not([type]),input[type=text],input[type=date],input[type=email],input[type=month],input[type=search],input[type=url],input[type=tel],textarea{background:#111a18;color:var(--ink);border-color:#3a4a46}
 .tsearch input{background:#111a18;color:var(--ink);border-color:#3a4a46}
 .tres{background:#18221f;border-color:#2c3a37}.tres li a,.tres li.none{border-color:#22302d}.tres li a:hover,.tres li a:focus{background:#22302d}
 .sched,.pages button,.etools button:not(.btn),.ephead button,.tbtns button,.thumb,.x{background:var(--card);color:var(--ink)}
@@ -390,3 +390,7 @@ input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(-
 .vlbad{color:#b42318;font-weight:600;margin:6px 0}
 @media (prefers-color-scheme:dark){.vlbad{color:#ff9b8f}}
 .doneshare{margin:6px 0 0}
+/* v27: faint example framing in the photo resizer before a photo is chosen (decorative, inline SVG, no request) */
+.frame.empty{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 230' fill='none' stroke='%23cbc3b5' stroke-width='3' stroke-linecap='round'><ellipse cx='100' cy='92' rx='40' ry='50'/><path d='M84 140 L82 158 M116 140 L118 158'/><path d='M22 230 C26 182 56 162 100 160 C144 162 174 182 178 230'/><path stroke-dasharray='4 6' stroke-width='2' d='M10 42 H190 M10 196 H190'/></svg>");background-position:center;background-repeat:no-repeat;background-size:100% 100%}
+/* v27 phone check: bigger touch targets on touch screens */
+@media (pointer:coarse){.crumbs a{min-height:44px;display:inline-flex;align-items:center}details>summary{min-height:44px;box-sizing:border-box;padding-top:10px;padding-bottom:10px}input[type=range]{min-height:44px}}
