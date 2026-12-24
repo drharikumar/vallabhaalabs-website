@@ -57,6 +57,9 @@
 - [House affordability calculator](https://vallabhaa.com/tools/house-affordability-calculator.html): The most you can spend on a home from income, debts and down payment, with the monthly payment.
 - [Loan prepayment calculator](https://vallabhaa.com/tools/loan-prepayment-calculator.html): Interest saved by a part payment: lower EMI or shorter tenure, side by side.
 - [Compare two loan offers](https://vallabhaa.com/tools/compare-loans-calculator.html): Two loan offers side by side: EMI, interest, fees and true cost.
+- [Subscription finder (bank statement CSV)](https://vallabhaa.com/tools/subscription-finder.html): Open a bank statement CSV and see every repeat charge and its cost per year.
+- [Savings and no-spend challenge printables](https://vallabhaa.com/tools/savings-challenge-printable.html): 52-week, 100-envelope and no-spend challenge charts to tick or print.
+- [Buy now, pay later payment calendar](https://vallabhaa.com/tools/buy-now-pay-later-calendar.html): Every pay-later payment on one list, with due dates for your calendar.
 
 ## Everyday calculators
 
@@ -65,6 +68,8 @@
 - [Days between dates](https://vallabhaa.com/tools/date-calculator.html): Days and working days between dates, or a date plus N days.
 - [Printable 2027 calendar and planner](https://vallabhaa.com/tools/printable-calendar.html): Year on one page or a monthly planner, with holidays for 138 countries. A4 or Letter.
 - [Timesheet calculator with overtime](https://vallabhaa.com/tools/timesheet-calculator.html): Hours, breaks, night shifts, daily or weekly overtime and pay for a week or two. Printable.
+- [2027 time-off planner (leave + public holidays)](https://vallabhaa.com/tools/time-off-planner.html): Place your leave next to 2027 public holidays for the longest breaks.
+- [Printable habit tracker](https://vallabhaa.com/tools/habit-tracker-printable.html): A monthly habit grid to tick on screen or print, with streaks.
 
 ## Astrology
 

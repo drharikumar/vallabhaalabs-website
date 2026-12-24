@@ -394,3 +394,14 @@ input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(-
 .frame.empty{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 230' fill='none' stroke='%23cbc3b5' stroke-width='3' stroke-linecap='round'><ellipse cx='100' cy='92' rx='40' ry='50'/><path d='M84 140 L82 158 M116 140 L118 158'/><path d='M22 230 C26 182 56 162 100 160 C144 162 174 182 178 230'/><path stroke-dasharray='4 6' stroke-width='2' d='M10 42 H190 M10 196 H190'/></svg>");background-position:center;background-repeat:no-repeat;background-size:100% 100%}
 /* v27 phone check: bigger touch targets on touch screens */
 @media (pointer:coarse){.crumbs a{min-height:44px;display:inline-flex;align-items:center}details>summary{min-height:44px;box-sizing:border-box;padding-top:10px;padding-bottom:10px}input[type=range]{min-height:44px}}
+/* v28 ads (off until AdSense is switched on): side column on wide computer screens only, outside the 1080 px content */
+.adrail{position:fixed;top:96px;right:12px;width:160px;z-index:1}
+@media (max-width:1459px){.adrail{display:none!important}}
+.rrow span.rwho{color:inherit;white-space:normal}
+.verlist{list-style:none;padding:0;margin:8px 0}.verlist li{padding:6px 0;border-bottom:1px solid var(--line)}.kwmiss li{background:#fff3d6;color:#3a2a00}
+/* v28 (Grok 23 Dec): dropdowns cut off on phones ("US dolla", "Classic (one co"): a dropdown in a multi-column row takes the full row */
+@media (max-width:480px){.row3>label:has(select),.row3>.field:has(select){grid-column:1/-1}.row2{grid-template-columns:1.3fr 1fr}}
+@media (max-width:600px){.row2e>label:has(select),.row2e>.field:has(select){grid-column:1/-1}}
+.overdue{background:#b3261e;color:#fff;border-radius:6px;padding:1px 6px;font-size:13px;font-weight:600}.logact{white-space:nowrap}
+/* v29 season tools */
+.linkbtn{background:none;border:0;color:var(--link);text-decoration:underline;cursor:pointer;font:inherit;padding:4px 0;min-height:32px}
