@@ -30,6 +30,7 @@
 - [Canadian passport photo size](https://vallabhaa.com/tools/canada-passport-photo-size.html): Canadian passport photo size and who may take it, from the official rules.
 - [Australian passport photo size](https://vallabhaa.com/tools/australia-passport-photo-size.html): Australian passport photo size and who may take it, from the official rules.
 - [Schengen visa photo size](https://vallabhaa.com/tools/schengen-visa-photo-size.html): Schengen visa photo size from the official rules, one tap to make it.
+- [Photo collage maker](https://vallabhaa.com/tools/photo-collage-maker.html): Up to 9 photos in one collage for a post, story or print, made on your device.
 
 ## Business
 
@@ -70,6 +71,10 @@
 - [Timesheet calculator with overtime](https://vallabhaa.com/tools/timesheet-calculator.html): Hours, breaks, night shifts, daily or weekly overtime and pay for a week or two. Printable.
 - [2027 time-off planner (leave + public holidays)](https://vallabhaa.com/tools/time-off-planner.html): Place your leave next to 2027 public holidays for the longest breaks.
 - [Printable habit tracker](https://vallabhaa.com/tools/habit-tracker-printable.html): A monthly habit grid to tick on screen or print, with streaks.
+- [Charades word generator with timer](https://vallabhaa.com/tools/charades-generator.html): Random charades words with a timer and team scores, kids and New Year packs.
+- [Scavenger hunt generator (printable)](https://vallabhaa.com/tools/scavenger-hunt-generator.html): Printable scavenger hunt lists and bingo cards, indoors, outdoors or festive.
+- [Packing list maker](https://vallabhaa.com/tools/packing-list-maker.html): A packing checklist sized to your trip, weather and family, to tick or print.
+- [Recipe converter (cups to grams, servings)](https://vallabhaa.com/tools/recipe-converter.html): Paste a recipe: cups to grams or back, scaled to your servings, with USDA weights.
 
 ## Astrology
 
